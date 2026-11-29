@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Disertasi I: RV-PA Coupling &amp; Skrining TR-Free — Cardiovascular Research Dissertation</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="index.html" style="text-decoration:none;color:inherit">
+      <div class="brand-badge">CRD</div>
+      <div>
+        <div class="brand-kicker">Cardiovascular Research Dissertation &bull; Disertasi I &mdash; Kardiopulmoner &amp; RV&ndash;PA Coupling</div>
+        <div class="brand-title">Portal Disertasi Ilmu Kedokteran &mdash; Kardiologi</div>
+      </div>
+    </a>
+    <div class="header-actions">
+      <a class="btn " href="index.html">Beranda</a>
+      <a class="btn btn-teal" href="disertasi-rvpa.html">Disertasi I: RV&ndash;PA Coupling</a>
+      <a class="btn " href="disertasi-cad17.html">Disertasi II: Mekanika 17-Segmen CAD</a>
+      <button class="btn" onclick="toggleTheme()" title="Ganti Tema Terang/Gelap">&#9680; Tema</button>
+    </div>
+  </div>
+</header>
+<main class="container stack">
+
+  <!-- HERO -->
+  <section class="card stack-sm" style="border-top:4px solid var(--accent2)">
+    <div class="pills">
+      <span class="pill pill-teal">Disertasi I &bull; Ilmu Kedokteran (Kardiologi)</span>
+      <span class="pill">n = 1.614 Kohort RV&ndash;PA + 7.491 Deployment</span>
+      <span class="pill pill-ok">Validasi Temporal 2024&ndash;2026: AUROC 0,907</span>
+      <span class="pill pill-warn">Zero TR/PASP Leakage</span>
+    </div>
+    <h1>Fenotipe Kardiopulmoner Multiruang dan Penggandengan Ventrikel Kanan&ndash;Arteri Pulmonal (<i>TAPSE/PASP</i>): Pemetaan Ekokardiografi dan Model Skrining Tanpa Sinyal Regurgitasi Trikuspid</h1>
+    <p class="muted" style="margin:2px 0 6px"><i>Multichamber Cardiopulmonary Phenotypes and Right Ventricular&ndash;Pulmonary Arterial Coupling (TAPSE/PASP): Echocardiographic Phenomapping and Tricuspid Regurgitation-Free Screening</i></p>
+    <div class="grid-4">
+      <div class="kpi"><div class="kpi-val kpi-val-teal">0,908</div><div class="kpi-lbl">Subsample ARI 3 Fenotipe Multiruang (<i>Cram&eacute;r V</i>=0,0895)</div></div>
+      <div class="kpi"><div class="kpi-val kpi-val-red">76,6%</div><div class="kpi-lbl">Severe Uncoupling pada CP-PG3 (Atrial&ndash;RHD PH, EF 63%)</div></div>
+      <div class="kpi"><div class="kpi-val">0,913</div><div class="kpi-lbl">Holdout AUROC Tier A (+TAPSE, 0 TR/PASP; ECE 0,020)</div></div>
+      <div class="kpi"><div class="kpi-val kpi-val-teal">0,845</div><div class="kpi-lbl">Holdout AUROC Tier B (0 TR, 0 PASP, 0 TAPSE)</div></div>
+    </div>
+    <nav class="nav-tabs">
+      <a class="nav-tab" href="#medis">1. Landasan Kedokteran</a>
+      <a class="nav-tab" href="#alur">2. Alur Prosedur</a>
+      <a class="nav-tab" href="#konseptual">3. Kerangka Konseptual &amp; H1&ndash;H4</a>
+      <a class="nav-tab" href="#analisis">4. Bagan Analisis Data</a>
+      <a class="nav-tab" href="#hasil">5. Hasil Empiris &amp; Grafik</a>
+      <a class="nav-tab" href="#kalkulator">6. Kalkulator Klinis TR-Free &amp; GMM</a>
+      <a class="nav-tab" href="#publikasi">7. Peta 3 Artikel Q1</a>
+    </nav>
+  </section>
+
+  <!-- 1. LANDASAN KEDOKTERAN -->
+  <section id="medis" class="card stack-sm">
+    <h2>1. Landasan Ilmu Kedokteran &amp; Patofisiologi Kardiopulmoner</h2>
+    <div class="grid-2">
+      <div class="med-box">
+        <h3>&#10084; Fisiologi Penggandengan Ventrikel Kanan&ndash;Arteri Pulmonal</h3>
+        <p>Ventrikel kanan (RV) berdinding tipis beradaptasi terhadap sirkulasi pulmonal bertekanan rendah. Ketika beban pascakapiler meningkat akibat gagal jantung atau penyakit katup kiri, RV awalnya mempertahankan aliran melalui <b>adaptasi homeometrik (hukum Anrep)</b> &mdash; meningkatkan kontraktilitas sistolik (<i>E<sub>es</sub></i>) agar sepadan dengan beban arteri pulmonal (<i>E<sub>a</sub></i>). Rasio non-invasif <b>TAPSE/PASP</b> merefleksikan rasio <i>E<sub>es</sub>/E<sub>a</sub></i> secara akurat; nilai <b>&lt;0,36 mm/mmHg</b> menandakan <b>RV&ndash;PA Uncoupling berat</b>, yaitu titik transisi menuju dilatasi heterometrik (hukum Frank&ndash;Starling gagal), kongesti vena sistemik, dan mortalitas tinggi.</p>
+      </div>
+      <div class="med-box">
+        <h3>&#9888; Titik Buta Klinis Global: Ketiadaan Sinyal Doppler TR</h3>
+        <p>Penghitungan PASP konvensional bergantung mutlak pada amplop <i>continuous-wave Doppler</i> regurgitasi trikuspid (<i>TR V<sub>max</sub></i>) melalui persamaan Bernoulli yang dimodifikasi (<i>4v&sup2; + RAP</i>). Dalam praktik klinik harian, <b>20&ndash;30% pasien tidak memiliki sinyal TR yang adekuat</b> (atau <i>underestimated</i> pada TR laminar berat), sehingga PASP dan <i>TAPSE/PASP</i> tidak terukur. Di RSUDZA sendiri, <b>7.491 pasien dewasa</b> tidak memiliki pengukuran PASP &mdash; menciptakan risiko gagal jantung kanan tersembunyi yang tidak tertapis.</p>
+      </div>
+      <div class="med-box">
+        <h3>&#129658; Beban Endemis Penyakit Jantung Rematik (RHD) &amp; Fibrilasi Atrium</h3>
+        <p>Berbeda dengan kohort Barat yang didominasi gagal jantung iskemik usia lanjut, populasi Asia Tenggara memikul beban ganda berupa <b>Penyakit Jantung Rematik / Stenosis Mitral</b> dan <b>Fibrilasi Atrium</b> pada usia produktif (median 54 tahun). Obstruksi katup mitral kronis dan disfungsi atrium kiri memicu hipertensi pulmonal pascakapiler hingga remodeling vaskular prekapiler berat meskipun LVEF kiri normal (&ge;60%).</p>
+      </div>
+      <div class="med-box">
+        <h3>&#128300; Kontribusi Ilmiah &amp; Kebaruan Disertasi</h3>
+        <p>Disertasi ini (1) memetakan spektrum multiruang secara objektif (<i>pure-echo</i> tanpa bias label klinis) dan mengungkap fenotipe endemis <b>CP-PG3 (Preserved-EF Atrial&ndash;Rheumatic&ndash;PH)</b>; (2) membuktikan secara empiris bahwa <b>skrining <i>TR-Free</i></b> berbasis geometri bi-atrial, kongesti IVC/RAP, rasio RV/LV, dan M-mode TAPSE mampu mendeteksi uncoupling berat (<b>AUROC 0,913</b>) tanpa sinyal TR; dan (3) memvalidasi penerapannya pada <b>7.491 pasien tanpa PASP</b> di dunia nyata.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. BAGAN ALUR PROSEDUR -->
+  <section id="alur" class="card stack-sm">
+    <h2>2. Bagan Alur Prosedur Penelitian</h2>
+    <p class="muted">Alur seleksi populasi, pemisahan ketat antara kohort ber-PASP (<i>n</i>=1.614) dan kohort tanpa PASP (<i>n</i>=7.491), cabang pemetaan fenotipe, pemodelan <i>TR-Free</i> bebas kebocoran data, hingga validasi temporal 2024&ndash;2026.</p>
+    <div class="svg-wrap"><svg viewBox="0 0 1040 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bagan Alur Prosedur Penelitian Disertasi RV-PA Coupling">
+  <defs>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e40af"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/></marker>
+  </defs>
+  <!-- Stage 1 -->
+  <rect x="14" y="22" width="175" height="92" rx="10" fill="var(--svg-box)" stroke="#1e40af" stroke-width="2"/>
+  <text x="101" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af">TAHAP 1: REGISTRI</text>
+  <text x="101" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">13.745 Pemeriksaan</text>
+  <text x="101" y="77" text-anchor="middle" font-size="10" fill="var(--svg-sub)">11.234 Pasien Unik (2019-2026)</text>
+  <text x="101" y="94" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">De-identifikasi (0 PII) &amp; QC</text>
+  <line x1="189" y1="68" x2="225" y2="68" stroke="#1e40af" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <!-- Stage 2 -->
+  <rect x="230" y="22" width="185" height="92" rx="10" fill="var(--svg-box)" stroke="#0f766e" stroke-width="2"/>
+  <text x="322" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">TAHAP 2: SELEKSI KOHORT</text>
+  <text x="322" y="61" text-anchor="middle" font-size="10.8" font-weight="700" fill="var(--svg-text)">Dewasa Non-PJB Valid</text>
+  <text x="322" y="78" text-anchor="middle" font-size="10" fill="var(--svg-sub)">TAPSE (0,4-4,5) &amp; PASP (10-140)</text>
+  <text x="322" y="95" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">n = 1.614 Unik (670 Uncoupled)</text>
+
+  <!-- Split to Unmeasured PASP below -->
+  <line x1="322" y1="114" x2="322" y2="195" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrRed)"/>
+  <rect x="210" y="200" width="225" height="94" rx="10" fill="var(--soft-red)" stroke="#b91c1c" stroke-width="1.8"/>
+  <text x="322" y="220" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">KOHORT DEPLOYMENT (TANPA TR/PASP)</text>
+  <text x="322" y="239" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">n = 7.491 Dewasa Unik Tanpa PASP</text>
+  <text x="322" y="256" text-anchor="middle" font-size="9.8" fill="var(--svg-sub)">Validasi Beban Tersembunyi (HF 45%, MR 48%)</text>
+  <text x="322" y="273" text-anchor="middle" font-size="9.8" fill="var(--svg-sub)">+ Validasi Survival LVEF &lt;50% (n=421)</text>
+
+  <!-- Branch A (Phenomapping) -->
+  <line x1="415" y1="50" x2="462" y2="50" stroke="#0f766e" stroke-width="2" marker-end="url(#arrTeal)"/>
+  <rect x="468" y="14" width="255" height="84" rx="10" fill="var(--soft2)" stroke="#0f766e" stroke-width="2"/>
+  <text x="595" y="33" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f766e">TAHAP 3A: PHENOMAPPING (ARTIKEL 3A)</text>
+  <text x="595" y="51" text-anchor="middle" font-size="10.2" fill="var(--svg-text)">10 Fitur Pure-Echo Ortogonal (Max VIF=4,54)</text>
+  <text x="595" y="67" text-anchor="middle" font-size="10.2" fill="var(--svg-text)">GMM-diag K=3 (ARI 0,908; Jaccard 0,78-0,92)</text>
+  <text x="595" y="83" text-anchor="middle" font-size="9.8" fill="var(--svg-sub)">Audit Operator Konsulen (Cramer V = 0,0895)</text>
+
+  <!-- Branch B (TR-Free ML) -->
+  <line x1="415" y1="90" x2="462" y2="145" stroke="#1e40af" stroke-width="2" marker-end="url(#arrBlue)"/>
+  <rect x="468" y="110" width="255" height="90" rx="10" fill="var(--soft)" stroke="#1e40af" stroke-width="2"/>
+  <text x="595" y="129" text-anchor="middle" font-size="11.2" font-weight="800" fill="#1e40af">TAHAP 3B: SKRINING TR-FREE (ARTIKEL 3B)</text>
+  <text x="595" y="147" text-anchor="middle" font-size="10.2" fill="var(--svg-text)">0 Fitur TR/PASP/PH (Anti-Leakage Total)</text>
+  <text x="595" y="163" text-anchor="middle" font-size="10.2" fill="var(--svg-text)">Tier A (+TAPSE): Holdout AUROC 0,913</text>
+  <text x="595" y="179" text-anchor="middle" font-size="10.2" fill="var(--svg-text)">Tier B (0 TAPSE): Holdout AUROC 0,845</text>
+  <text x="595" y="193" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">6 Model ML + TreeSHAP + Kalibrasi ECE 0,020</text>
+
+  <!-- Stage 4 (Validation & Translation) -->
+  <line x1="723" y1="55" x2="762" y2="90" stroke="#0f766e" stroke-width="2" marker-end="url(#arrTeal)"/>
+  <line x1="723" y1="155" x2="762" y2="140" stroke="#1e40af" stroke-width="2" marker-end="url(#arrBlue)"/>
+  <line x1="435" y1="247" x2="762" y2="247" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrRed)"/>
+
+  <rect x="768" y="22" width="256" height="272" rx="12" fill="var(--svg-box)" stroke="#6d28d9" stroke-width="2"/>
+  <text x="896" y="45" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6d28d9">TAHAP 4: VALIDASI &amp; TRANSLASI</text>
+  <rect x="784" y="58" width="224" height="58" rx="8" fill="var(--card)" stroke="var(--svg-stroke)"/>
+  <text x="896" y="76" text-anchor="middle" font-size="10.3" font-weight="700" fill="var(--svg-text)">Validasi Temporal (2024&ndash;2026)</text>
+  <text x="896" y="92" text-anchor="middle" font-size="9.8" fill="var(--svg-sub)">n=1.067 | Tier A 0,907 | Tier B 0,843</text>
+  <text x="896" y="106" text-anchor="middle" font-size="9.5" fill="#047857">Zero Drift &amp; Sex Gap hanya 0,013</text>
+
+  <rect x="784" y="126" width="224" height="58" rx="8" fill="var(--card)" stroke="var(--svg-stroke)"/>
+  <text x="896" y="144" text-anchor="middle" font-size="10.3" font-weight="700" fill="var(--svg-text)">Decision Curve Analysis (DCA)</text>
+  <text x="896" y="160" text-anchor="middle" font-size="9.8" fill="var(--svg-sub)">Net Benefit positif ambang 10%&ndash;75%</text>
+  <text x="896" y="174" text-anchor="middle" font-size="9.5" fill="#1e40af">Triage RHC / Cardiac MRI / RV Strain</text>
+
+  <rect x="784" y="194" width="224" height="84" rx="8" fill="var(--card)" stroke="var(--svg-stroke)"/>
+  <text x="896" y="212" text-anchor="middle" font-size="10.3" font-weight="700" fill="var(--svg-text)">Trajektori Serial &amp; Deployment</text>
+  <text x="896" y="228" text-anchor="middle" font-size="9.7" fill="var(--svg-sub)">Paired RV-PA (n=121): 52% Incident</text>
+  <text x="896" y="242" text-anchor="middle" font-size="9.7" fill="var(--svg-sub)">Uncoupling (Driver E/e' p=0,022)</text>
+  <text x="896" y="258" text-anchor="middle" font-size="9.7" fill="#b91c1c" font-weight="700">461 Pasien Risiko Tinggi Terdeteksi</text>
+  <text x="896" y="271" text-anchor="middle" font-size="9.3" fill="var(--svg-sub)">dari 7.491 Pasien Tanpa PASP</text>
+</svg></div>
+    <div class="diagram-legend">
+      <span><i class="leg-dot" style="background:#0f766e"></i>Pemetaan Fenotipe Multiruang (Artikel 3A)</span>
+      <span><i class="leg-dot" style="background:#1e40af"></i>Pemodelan Skrining TR-Free (Artikel 3B)</span>
+      <span><i class="leg-dot" style="background:#b91c1c"></i>Deployment Kohort Tanpa PASP (Artikel 3C)</span>
+      <span><i class="leg-dot" style="background:#6d28d9"></i>Validasi Temporal, DCA &amp; Trajektori</span>
+    </div>
+  </section>
+
+  <!-- 3. KERANGKA KONSEPTUAL & HIPOTESIS -->
+  <section id="konseptual" class="card stack-sm">
+    <h2>3. Kerangka Konseptual (Model Penelitian) &amp; Pengujian Hipotesis H1&ndash;H4</h2>
+    <div class="svg-wrap"><svg viewBox="0 0 1040 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kerangka Konseptual dan Hipotesis Disertasi RV-PA Coupling">
+  <defs>
+    <marker id="cArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e40af"/></marker>
+    <marker id="cArrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker>
+  </defs>
+  <!-- Left Column: Variabel Independen (Domain Patofisiologi) -->
+  <rect x="14" y="16" width="250" height="316" rx="12" fill="var(--soft)" stroke="#1e40af" stroke-width="2"/>
+  <text x="139" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af">VARIABEL INDEPENDEN (INPUT)</text>
+  <text x="139" y="53" text-anchor="middle" font-size="9.8" fill="var(--svg-sub)">Domain Struktural &amp; Hemodinamik Rutin</text>
+
+  <rect x="28" y="66" width="222" height="58" rx="8" fill="var(--card)" stroke="var(--svg-stroke)"/>
+  <text x="139" y="83" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">1. Remodeling Jantung Kiri</text>
+  <text x="139" y="99" text-anchor="middle" font-size="9.6" fill="var(--svg-sub)">LVEF, LVIDd, LVIDs/LVIDd, LVMI, RWT</text>
+  <text x="139" y="114" text-anchor="middle" font-size="9.4" fill="var(--svg-sub)">Tekanan Pengisian Diastolik (E/e', E/A)</text>
+
+  <rect x="28" y="134" width="222" height="58" rx="8" fill="var(--card)" stroke="var(--svg-stroke)"/>
+  <text x="139" y="151" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">2. Beban Bi-Atrial &amp; Katup Kiri</text>
+  <text x="139" y="167" text-anchor="middle" font-size="9.6" fill="var(--svg-sub)">LA Diameter, LA Area, RA Area, RA/LA</text>
+  <text x="139" y="182" text-anchor="middle" font-size="9.4" fill="var(--svg-sub)">Derajat MR, Stenosis Mitral (RHD), AF</text>
+
+  <rect x="28" y="202" width="222" height="58" rx="8" fill="var(--card)" stroke="var(--svg-stroke)"/>
+  <text x="139" y="219" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">3. Kongesti Vena &amp; Geometri RV</text>
+  <text x="139" y="235" text-anchor="middle" font-size="9.6" fill="var(--svg-sub)">IVC Ekspirasi, Kolapsibilitas IVC (RAP)</text>
+  <text x="139" y="250" text-anchor="middle" font-size="9.4" fill="var(--svg-sub)">RV Diameter, RV/LV Ratio, M-Mode TAPSE</text>
+
+  <rect x="28" y="270" width="222" height="48" rx="8" fill="var(--soft-warn)" stroke="#b45309"/>
+  <text x="139" y="288" text-anchor="middle" font-size="10" font-weight="800" fill="#b45309">VARIABEL PERANCU / STRATIFIKASI</text>
+  <text x="139" y="305" text-anchor="middle" font-size="9.4" fill="var(--svg-sub)">Usia, Jenis Kelamin, Etiologi, Operator</text>
+
+  <!-- Center Column: Variabel Antara / Konstruk Laten -->
+  <rect x="348" y="36" width="286" height="276" rx="12" fill="var(--soft2)" stroke="#0f766e" stroke-width="2.2"/>
+  <text x="491" y="58" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">KONSTRUK PATOFISIOLOGIS ANTARA</text>
+  <text x="491" y="74" text-anchor="middle" font-size="10" fill="var(--svg-sub)">Mekanisme Ventrikulo-Arterial Kanan</text>
+
+  <rect x="364" y="88" width="254" height="72" rx="8" fill="var(--card)" stroke="#0f766e"/>
+  <text x="491" y="106" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0f766e">A. Transmisi Tekanan Pascakapiler</text>
+  <text x="491" y="122" text-anchor="middle" font-size="9.6" fill="var(--svg-sub)">Elevasi LAP (E/e', MR, MS/RHD) &rarr; Afterload PA</text>
+  <text x="491" y="138" text-anchor="middle" font-size="9.6" fill="var(--svg-sub)">Adaptasi Homeometrik (Anrep) &rarr; Gagal</text>
+  <text x="491" y="152" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">Dilatasi Heterometrik (RA, RV, IVC)</text>
+
+  <rect x="364" y="172" width="254" height="122" rx="8" fill="var(--card)" stroke="#0f766e"/>
+  <text x="491" y="191" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0f766e">B. 3 Subfenotipe Multiruang (GMM K=3)</text>
+  <text x="491" y="210" text-anchor="middle" font-size="9.8" font-weight="700" fill="#047857">&bull; CP-PG1: Preserved Cardiopulmonary (10% Unc)</text>
+  <text x="491" y="229" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e40af">&bull; CP-PG2: Biventricular HFrEF/CAD (60% Unc)</text>
+  <text x="491" y="248" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b91c1c">&bull; CP-PG3: Preserved-EF Atrial-RHD PH (77% Unc)</text>
+  <text x="491" y="272" text-anchor="middle" font-size="9.4" fill="var(--svg-sub)">Stabilitas Subsample ARI = 0,908 &bull; V = 0,0895</text>
+
+  <!-- Arrows Left -> Center with Hypothesis labels -->
+  <line x1="264" y1="110" x2="344" y2="110" stroke="#0f766e" stroke-width="2" marker-end="url(#cArrT)"/>
+  <rect x="274" y="92" width="58" height="18" rx="4" fill="#0f766e"/>
+  <text x="303" y="104" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">H1 (Terbukti)</text>
+
+  <line x1="264" y1="220" x2="344" y2="220" stroke="#1e40af" stroke-width="2" marker-end="url(#cArr)"/>
+  <rect x="274" y="202" width="58" height="18" rx="4" fill="#1e40af"/>
+  <text x="303" y="214" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">H2 (Terbukti)</text>
+
+  <!-- Right Column: Variabel Dependen (Luaran Klinis) -->
+  <rect x="720" y="16" width="306" height="316" rx="12" fill="var(--soft-purple)" stroke="#6d28d9" stroke-width="2"/>
+  <text x="873" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6d28d9">VARIABEL DEPENDEN &amp; LUARAN KLINIS</text>
+
+  <rect x="736" y="54" width="274" height="60" rx="8" fill="var(--card)" stroke="#6d28d9"/>
+  <text x="873" y="72" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--svg-text)">Luaran 1: Severe RV-PA Uncoupling</text>
+  <text x="873" y="88" text-anchor="middle" font-size="9.7" fill="var(--svg-sub)">TAPSE/PASP &lt; 0,36 mm/mmHg (41,5%)</text>
+  <text x="873" y="103" text-anchor="middle" font-size="9.7" font-weight="700" fill="#047857">Skrining TR-Free AUROC 0,913 (Tier A) / 0,845 (B)</text>
+
+  <rect x="736" y="124" width="274" height="60" rx="8" fill="var(--card)" stroke="#6d28d9"/>
+  <text x="873" y="142" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--svg-text)">Luaran 2: Stabilitas Temporal &amp; Equity</text>
+  <text x="873" y="158" text-anchor="middle" font-size="9.7" fill="var(--svg-sub)">Out-of-Time 2024-2026: AUROC 0,907 (ECE 0,041)</text>
+  <text x="873" y="173" text-anchor="middle" font-size="9.7" font-weight="700" fill="#1e40af">Wanita 0,900 vs Pria 0,913 | AF 0,924 | EF&ge;50% 0,914</text>
+
+  <rect x="736" y="194" width="274" height="58" rx="8" fill="var(--card)" stroke="#6d28d9"/>
+  <text x="873" y="212" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--svg-text)">Luaran 3: Trajektori Serial (n=121)</text>
+  <text x="873" y="228" text-anchor="middle" font-size="9.7" fill="var(--svg-sub)">Incident Uncoupling 52,5% | Recoupling 25,0%</text>
+  <text x="873" y="242" text-anchor="middle" font-size="9.6" font-weight="700" fill="#b45309">Driver Utama Baseline E/e' (15,0 vs 12,7; p=0,022)</text>
+
+  <rect x="736" y="262" width="274" height="58" rx="8" fill="var(--card)" stroke="#b91c1c"/>
+  <text x="873" y="280" text-anchor="middle" font-size="10.4" font-weight="800" fill="#b91c1c">Luaran 4: Deployment Tanpa PASP (n=7.491)</text>
+  <text x="873" y="296" text-anchor="middle" font-size="9.6" fill="var(--svg-sub)">461 Risiko Tinggi: HF 45,1% (2,6&times;), MR 47,7% (3,6&times;)</text>
+  <text x="873" y="310" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">AF 10,0% (3,0&times;), VHD 6,7% (3,7&times;), IVC 20 mm</text>
+
+  <!-- Arrows Center -> Right -->
+  <line x1="634" y1="95" x2="716" y2="85" stroke="#1e40af" stroke-width="2" marker-end="url(#cArr)"/>
+  <rect x="645" y="68" width="60" height="17" rx="4" fill="#1e40af"/>
+  <text x="675" y="80" text-anchor="middle" font-size="9.2" font-weight="800" fill="#fff">H3 (Terbukti)</text>
+
+  <line x1="634" y1="225" x2="716" y2="280" stroke="#0f766e" stroke-width="2" marker-end="url(#cArrT)"/>
+  <rect x="644" y="240" width="62" height="17" rx="4" fill="#0f766e"/>
+  <text x="675" y="252" text-anchor="middle" font-size="9.2" font-weight="800" fill="#fff">H4 (Terbukti)</text>
+</svg></div>
+    <div class="table-wrap" style="margin-top:8px">
+      <table>
+        <thead><tr><th>Kode</th><th>Rumusan Hipotesis Ilmiah Kedokteran</th><th>Hasil Uji Empiris RSUDZA</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><span class="hyp-badge">H1</span></td><td>Pemetaan 10 fitur ekokardiografi multiruang murni mengidentifikasi subfenotipe kardiopulmoner stabil yang memisahkan gagal jantung kanan ber-EF terjaga (RHD/AF) dari gagal jantung biventrikular HFrEF.</td><td>3 fenotipe sangat stabil (<b>ARI 0,908</b>; Jaccard 0,918/0,910/0,776; <i>Cram&eacute;r V</i> operator 0,0895). <b>CP-PG3</b> (EF 63%) memikul MS/RHD 6&times; (25,2%), AF 2,8&times; (27,0%), &amp; Uncoupling 76,6% (<i>q</i>&lt;10<sup>&minus;116</sup>).</td><td><span class="hyp-badge hyp-ok">Terbukti Kuat</span></td></tr>
+          <tr><td><span class="hyp-badge">H2</span></td><td>Model pembelajaran mesin tanpa sinyal TR maupun PASP (<i>TR-Free</i>) mencapai akurasi diskriminatif tinggi (&gt;0,85) dan kalibrasi klinis baik untuk mendeteksi <i>TAPSE/PASP &lt;0,36</i>.</td><td><b>Tier A (+TAPSE)</b>: Holdout AUROC <b>0,913</b> (95% CI 0,881&ndash;0,943), AUPRC 0,901, Brier 0,114, ECE 0,020. <b>Tier B (0 TR &amp; 0 TAPSE)</b>: Holdout AUROC <b>0,845</b> (CI 0,799&ndash;0,886).</td><td><span class="hyp-badge hyp-ok">Terbukti Kuat</span></td></tr>
+          <tr><td><span class="hyp-badge">H3</span></td><td>Performa skrining <i>TR-Free</i> tetap stabil pada validasi temporal prospektif (2024&ndash;2026), adil lintas jenis kelamin/etiologi, dan memberi <i>Net Clinical Benefit</i> positif pada DCA.</td><td>Temporal 2024&ndash;2026 (<i>n</i>=1.067): AUROC <b>0,907</b> (Tier A) &amp; <b>0,843</b> (Tier B). Wanita 0,900 vs Pria 0,913; EF&ge;50% 0,914; AF 0,924; RHD 0,886. Net Benefit positif pada ambang 10%&ndash;75%.</td><td><span class="hyp-badge hyp-ok">Terbukti Kuat</span></td></tr>
+          <tr><td><span class="hyp-badge">H4</span></td><td>Peningkatan tekanan pengisian kiri memicu <i>incident uncoupling</i> serial, dan penerapan model <i>TR-Free</i> pada pasien tanpa PASP mengungkap beban morbiditas tersembunyi.</td><td>Serial (<i>n</i>=121): 52,5% mengalami <i>incident uncoupling</i> dengan prediktor signifikan <b>baseline E/e'</b> (15,0 vs 12,65; <i>p</i>=0,0219). Pada <b>7.491 pasien tanpa PASP</b>, 461 risiko tinggi memikul HF 45,1% (2,6&times;) &amp; MR 47,7% (3,6&times;).</td><td><span class="hyp-badge hyp-ok">Terbukti Kuat</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. BAGAN ANALISIS DATA -->
+  <section id="analisis" class="card stack-sm">
+    <h2>4. Bagan Analisis Data &amp; Arsitektur Validasi Statistik</h2>
+    <div class="svg-wrap"><svg viewBox="0 0 1040 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bagan Analisis Data Disertasi RV-PA Coupling">
+  <defs><marker id="aArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker></defs>
+  <rect x="12" y="18" width="192" height="214" rx="10" fill="var(--svg-box)" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="108" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">1. PRAPEMROSESAN &amp; QC</text>
+  <text x="108" y="62" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">Winsorize 0,5%&ndash;99,5%</text>
+  <text x="108" y="80" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">Transformasi Yeo-Johnson</text>
+  <text x="108" y="98" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">StandardScaler (Min SD=1,0)</text>
+  <text x="108" y="116" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">Guard Multikolinearitas</text>
+  <text x="108" y="132" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f766e">Max VIF = 4,54 (&lt;5,0)</text>
+  <text x="108" y="156" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">Anti-Leakage Audit:</text>
+  <text x="108" y="172" text-anchor="middle" font-size="9.3" fill="#b91c1c">0 kolom TR/PASP/PH pada ML</text>
+  <text x="108" y="190" text-anchor="middle" font-size="9.3" fill="var(--svg-sub)">Kruskal-Wallis &amp; Chi-Square</text>
+  <text x="108" y="206" text-anchor="middle" font-size="9.3" fill="var(--svg-sub)">Koreksi Benjamini-Hochberg</text>
+
+  <line x1="204" y1="125" x2="224" y2="125" stroke="#475569" stroke-width="1.8" marker-end="url(#aArr)"/>
+
+  <rect x="228" y="18" width="192" height="214" rx="10" fill="var(--svg-box)" stroke="#1e40af" stroke-width="1.8"/>
+  <text x="324" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#1e40af">2. PHENOMAPPING (K=2..5)</text>
+  <text x="324" y="62" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">GMM-diag vs K-Means vs Ward</text>
+  <text x="324" y="80" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">Evaluasi BIC, Silhouette, DBI</text>
+  <text x="324" y="98" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e40af">50&times;80% Subsample ARI = 0,908</text>
+  <text x="324" y="116" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">100-Bootstrap Jaccard:</text>
+  <text x="324" y="132" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">0,918 / 0,910 / 0,776</text>
+  <text x="324" y="156" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">Proyeksi Manifold UMAP</text>
+  <text x="324" y="174" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">Validator Eksternal Non-Sirkular</text>
+  <text x="324" y="192" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">Audit Bias Operator Konsulen</text>
+  <text x="324" y="208" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">Cramer's V = 0,0895</text>
+
+  <line x1="420" y1="125" x2="440" y2="125" stroke="#475569" stroke-width="1.8" marker-end="url(#aArr)"/>
+
+  <rect x="444" y="18" width="192" height="214" rx="10" fill="var(--svg-box)" stroke="#b91c1c" stroke-width="1.8"/>
+  <text x="540" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">3. BENCHMARK ML TR-FREE</text>
+  <text x="540" y="62" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">Split 80/20 Stratified Holdout</text>
+  <text x="540" y="80" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">5&times;3 Repeated Stratified CV</text>
+  <text x="540" y="98" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">ElasticNet, RF, ET, LGBM,</text>
+  <text x="540" y="114" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">XGBoost, Stacking Platt</text>
+  <text x="540" y="134" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b91c1c">1.000-Bootstrap 95% CI</text>
+  <text x="540" y="154" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">AUROC, AUPRC, Brier, ECE</text>
+  <text x="540" y="172" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">TreeSHAP Fisiologis Global</text>
+  <text x="540" y="192" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">Model Ringkas 10-Fitur JS</text>
+  <text x="540" y="208" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">Paritas Python-JS &lt; 10&supmin;&sup1;&sup2;</text>
+
+  <line x1="636" y1="125" x2="656" y2="125" stroke="#475569" stroke-width="1.8" marker-end="url(#aArr)"/>
+
+  <rect x="660" y="18" width="175" height="214" rx="10" fill="var(--svg-box)" stroke="#b45309" stroke-width="1.8"/>
+  <text x="747" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">4. EQUITY &amp; DCA</text>
+  <text x="747" y="64" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">Temporal Out-of-Time:</text>
+  <text x="747" y="80" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">Train 2019-23 &rarr; Test 2024-26</text>
+  <text x="747" y="102" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">Audit Subgrup OOF:</text>
+  <text x="747" y="118" text-anchor="middle" font-size="9.4" fill="var(--svg-sub)">Sex, Usia, HFrEF, EF&ge;50%,</text>
+  <text x="747" y="134" text-anchor="middle" font-size="9.4" fill="var(--svg-sub)">Valvular/RHD, Atrial Fib</text>
+  <text x="747" y="158" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">Decision Curve Analysis</text>
+  <text x="747" y="176" text-anchor="middle" font-size="9.4" fill="var(--svg-sub)">Net Benefit vs Refer All/None</text>
+  <text x="747" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">Ambang Klinis 10%&ndash;75%</text>
+
+  <line x1="835" y1="125" x2="855" y2="125" stroke="#475569" stroke-width="1.8" marker-end="url(#aArr)"/>
+
+  <rect x="859" y="18" width="169" height="214" rx="10" fill="var(--svg-box)" stroke="#6d28d9" stroke-width="1.8"/>
+  <text x="943" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#6d28d9">5. TRANSLASI KLINIS</text>
+  <text x="943" y="64" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">Trajektori Paired RV-PA</text>
+  <text x="943" y="80" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">Mann-Whitney Driver (n=121)</text>
+  <text x="943" y="104" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">Deployment Dunia Nyata</text>
+  <text x="943" y="120" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">7.491 Pasien Tanpa PASP</text>
+  <text x="943" y="144" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">Kaplan-Meier &amp; Cox PH</text>
+  <text x="943" y="160" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">Incident LVEF &lt;50% (n=421)</text>
+  <text x="943" y="184" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6d28d9">TRIPOD+AI Compliant</text>
+  <text x="943" y="204" text-anchor="middle" font-size="9.3" fill="var(--svg-sub)">3 Manuskrip Q1 Mandiri</text>
+</svg></div>
+    <div class="callout callout-teal">
+      <b>Jaminan Integritas Metodologis (TRIPOD+AI):</b> Seluruh variabel terkait Doppler TR/PASP (<code>tr_grade</code>, <code>tr_max_pg</code>, <code>tr_vmax</code>, <code>est_pasp</code>, <code>echo_ph_flag</code>, <code>max_regurg_grade</code>) diblokir secara otomatis sebelum pemodelan <i>TR-Free</i>. Seluruh imputasi dan penskalaan dilakukan murni di dalam <i>training fold</i> untuk mencegah kebocoran data.
+    </div>
+  </section>
+
+  <!-- 5. HASIL EMPIRIS & GALERI GRAFIK -->
+  <section id="hasil" class="card stack-sm">
+    <h2>5. Ringkasan Hasil Empiris &amp; Visualisasi Publikasi (300 DPI)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Parameter Klinis / Ekokardiografi</th><th>CP-PG1: Preserved Cardiopulmonary (n=707)</th><th>CP-PG2: Biventricular HFrEF / CAD (n=565)</th><th>CP-PG3: Preserved-EF Atrial&ndash;RHD PH (n=337)</th><th><i>q</i>-FDR</th></tr></thead>
+        <tbody>
+          <tr><td><b>TAPSE/PASP (mm/mmHg)</b></td><td><b>0,49</b> [0,42&ndash;0,59]</td><td><b>0,33</b> [0,26&ndash;0,42]</td><td><b>0,27</b> [0,19&ndash;0,35]</td><td>&lt;10<sup>&minus;133</sup></td></tr>
+          <tr><td><b>Severe Uncoupling (&lt;0,36)</b></td><td>10,0%</td><td>59,8%</td><td><b style="color:var(--danger)">76,6%</b></td><td>&lt;10<sup>&minus;116</sup></td></tr>
+          <tr><td>LVEF Teichholz (%) / LVIDd (mm)</td><td>63,0% / 44,0 mm</td><td><b>30,0%</b> / <b>59,0 mm</b></td><td><b>63,0%</b> / 44,0 mm</td><td>&lt;10<sup>&minus;178</sup></td></tr>
+          <tr><td>Estimated PASP (mmHg) / TAPSE (cm)</td><td>42,0 mmHg / 2,10 cm</td><td>51,0 mmHg / 1,70 cm</td><td><b>65,0 mmHg</b> / 1,80 cm</td><td>&lt;10<sup>&minus;75</sup></td></tr>
+          <tr><td>RA Area (cm&sup2;) / RV Dim (mm) / IVC (mm)</td><td>9,2 / 24 / 15</td><td>15,9 / 32 / 18</td><td><b>18,5</b> / <b>33</b> / <b>19</b></td><td>&lt;10<sup>&minus;52</sup></td></tr>
+          <tr><td><i>[Eksternal]</i> Usia Median (Thn) / Pria (%)</td><td>64,0 / 53,5%</td><td>57,9 / 74,9%</td><td><b>53,9 (Termuda)</b> / 51,3%</td><td>&lt;10<sup>&minus;16</sup></td></tr>
+          <tr><td><i>[Eksternal]</i> RWMA (%) / MR &ge;2 (%)</td><td>31,2% / 38,8%</td><td><b>98,2%</b> / <b>77,5%</b></td><td>19,3% / 39,8%</td><td>&lt;10<sup>&minus;46</sup></td></tr>
+          <tr><td><i>[Eksternal]</i> Stenosis Mitral / VHD-RHD / AF</td><td>4,7% / 4,2% / 9,5%</td><td>4,2% / 5,3% / 10,6%</td><td><b style="color:var(--danger)">25,2% / 23,4% / 27,0%</b></td><td>&lt;10<sup>&minus;14</sup></td></tr>
+          <tr><td><i>[Eksternal]</i> High RAP &ge;15 mmHg / Efusi Perikard</td><td>7,8% / 7,1%</td><td>31,7% / 6,7%</td><td><b>40,1%</b> / <b>13,1%</b></td><td>&lt;0,002</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2" style="margin-top:10px">
+      <div class="fig-card"><img src="assets/figures/d3_fig01.png" alt="Fig 1 RV-PA Distribution" onclick="openZoom(this.src)"/><div class="fig-cap"><b>Gambar 1.</b> Distribusi <i>TAPSE/PASP</i> (<i>n</i>=1.614), beban <i>severe uncoupling</i> lintas etiologi (tertinggi pada Valvular/RHD 60,0% dan HFrEF 57,3%), serta ruang fase TAPSE vs PASP. <i>(Klik gambar untuk perbesar)</i></div></div>
+      <div class="fig-card"><img src="assets/figures/d3_fig02.png" alt="Fig 2 UMAP & Stability" onclick="openZoom(this.src)"/><div class="fig-cap"><b>Gambar 2.</b> Seleksi model GMM-diag (<i>K</i>=3 optimal, Subsample ARI 0,908) dan proyeksi manifold UMAP yang memperlihatkan gradien kontinu <i>TAPSE/PASP</i>.</div></div>
+      <div class="fig-card"><img src="assets/figures/d3_fig03.png" alt="Fig 3 Signatures & Validators" onclick="openZoom(this.src)"/><div class="fig-cap"><b>Gambar 3.</b> Profil Z-score multiruang 10 fitur <i>pure-echo</i> dan validasi eksternal non-sirkular (RWMA 98% pada CP-PG2 vs MS/RHD/AF dominan pada CP-PG3).</div></div>
+      <div class="fig-card"><img src="assets/figures/d3_fig04.png" alt="Fig 4 TR-Free ROC Calibration SHAP" onclick="openZoom(this.src)"/><div class="fig-cap"><b>Gambar 4.</b> Performa skrining <i>TR-Free</i> pada Holdout Test (<i>n</i>=323): ROC Tier A (AUROC 0,913) &amp; Tier B (0,845), Precision-Recall, kurva kalibrasi, serta 12 penggerak fisiologis TreeSHAP.</div></div>
+      <div class="fig-card"><img src="assets/figures/d3_fig05.png" alt="Fig 5 Temporal DCA Fairness" onclick="openZoom(this.src)"/><div class="fig-cap"><b>Gambar 5.</b> <i>Decision Curve Analysis</i> (Net Benefit positif 10%&ndash;75%) dan audit kesetaraan temporal (2024&ndash;2026: 0,907) serta subgrup jenis kelamin, usia, LVEF, RHD, dan AF.</div></div>
+      <div class="fig-card"><img src="assets/figures/d3_fig06.png" alt="Fig 6 Serial & Unmeasured PASP" onclick="openZoom(this.src)"/><div class="fig-cap"><b>Gambar 6.</b> Transisi serial RV&ndash;PA (<i>n</i>=121) dan hasil penerapan model <i>TR-Free</i> pada 7.491 pasien dewasa tanpa sinyal PASP (ungkap 461 risiko tinggi dengan HF 45% &amp; MR 48%).</div></div>
+    </div>
+  </section>
+
+  <!-- 6. KALKULATOR KLINIS INTERAKTIF -->
+  <section id="kalkulator" class="card stack-sm">
+    <h2>6. Kalkulator Klinis Langsung: Skrining <i>TR-Free</i> RV&ndash;PA Uncoupling &amp; Fenotipe Multiruang</h2>
+    <p class="muted">Menggunakan bobot persamaan logistik terkalibrasi (<i>Tier A</i> AUROC 0,874; <i>Tier B</i> 0,758) serta distribusi <b>GMM-diag (K=3)</b> eksak dari model terlatih RSUDZA (paritas numerik Python&ndash;JS &lt; 10<sup>&minus;12</sup>). Pilih skenario pasien atau masukkan parameter ekokardiografi rutin:</p>
+    <div class="pills">
+      <button class="btn btn-sm" onclick="loadD3Preset('pg1')">Preset 1: Preserved / HHD</button>
+      <button class="btn btn-sm" onclick="loadD3Preset('pg2')">Preset 2: Biventricular HFrEF</button>
+      <button class="btn btn-sm btn-teal" onclick="loadD3Preset('pg3')">Preset 3: Preserved-EF Atrial&ndash;RHD PH</button>
+    </div>
+
+    <div class="form-grid" style="margin-top:6px">
+      <div class="field"><label>Mode Skrining TR-Free</label>
+        <select id="d3_mode" onchange="calcD3()">
+          <option value="tier_a_with_tapse">Tier A: Tanpa TR/PASP (+ TAPSE Rutin)</option>
+          <option value="tier_b_no_tapse">Tier B: Tanpa TR, PASP, &amp; Tanpa TAPSE</option>
+        </select>
+      </div>
+      <div class="field"><label>TAPSE (cm, M-Mode)</label><input id="d3_tapse" type="number" step="0.1" value="1.6" oninput="calcD3()"/></div>
+      <div class="field"><label>LVEF Teichholz (%)</label><input id="d3_lvef" type="number" step="1" value="62" oninput="calcD3()"/></div>
+      <div class="field"><label>LA Diameter (mm)</label><input id="d3_la" type="number" step="1" value="44" oninput="calcD3()"/></div>
+      <div class="field"><label>RA Area Proxy (cm&sup2;)</label><input id="d3_ra" type="number" step="0.5" value="19.0" oninput="calcD3()"/></div>
+      <div class="field"><label>RV Diameter (mm)</label><input id="d3_rv" type="number" step="1" value="34" oninput="calcD3()"/></div>
+      <div class="field"><label>IVC Ekspirasi (mm)</label><input id="d3_ivc" type="number" step="1" value="20" oninput="calcD3()"/></div>
+      <div class="field"><label>Rasio E/e'</label><input id="d3_ee" type="number" step="0.5" value="14.0" oninput="calcD3()"/></div>
+      <div class="field"><label>Derajat MR (0&ndash;3)</label><select id="d3_mr" onchange="calcD3()"><option value="0">0 (Tidak ada)</option><option value="1">1 (Ringan)</option><option value="2" selected>2 (Sedang)</option><option value="3">3 (Berat)</option></select></div>
+      <div class="field"><label>Stenosis Mitral (RHD)</label><select id="d3_ms" onchange="calcD3()"><option value="0">Tidak</option><option value="1" selected>Ya (Ada MS)</option></select></div>
+      <div class="field"><label>Fibrilasi Atrium (AF)</label><select id="d3_af" onchange="calcD3()"><option value="0">Sinus</option><option value="1" selected>Ya (AF)</option></select></div>
+      <div class="field"><label>Opsional GMM: LVIDd (mm)</label><input id="d3_lvidd" type="number" step="1" value="44" oninput="calcD3()"/></div>
+      <div class="field"><label>Opsional GMM: LVMI (g/m&sup2;)</label><input id="d3_lvmi" type="number" step="1" value="95" oninput="calcD3()"/></div>
+      <div class="field"><label>Opsional GMM: RWT</label><input id="d3_rwt" type="number" step="0.02" value="0.44" oninput="calcD3()"/></div>
+      <div class="field"><label>Opsional GMM: PASP (mmHg)</label><input id="d3_pasp" type="number" step="1" value="65" oninput="calcD3()"/></div>
+    </div>
+
+    <div class="grid-2" style="margin-top:8px">
+      <div class="med-box">
+        <h3>Hasil Skrining TR-Free (Tanpa Sinyal TR/PASP)</h3>
+        <div style="display:flex;align-items:baseline;gap:12px;margin:8px 0">
+          <div id="d3_prob_val" style="font-size:32px;font-weight:900;color:var(--danger)">--%</div>
+          <div id="d3_tier_badge" class="pill pill-red">--</div>
+        </div>
+        <div class="bar-track" style="height:16px"><div id="d3_prob_bar" class="bar-fill" style="width:0%;background:var(--danger)"></div></div>
+        <p id="d3_advice" style="margin-top:10px;font-size:13.4px"></p>
+      </div>
+      <div class="med-box">
+        <h3>Klasifikasi Fenotipe Multiruang (GMM-diag K=3 Eksak)</h3>
+        <div id="d3_pg_title" style="font-size:16px;font-weight:800;color:var(--accent2);margin:4px 0 8px">--</div>
+        <div class="bar-row"><span class="bar-lbl">CP-PG1 (Preserved)</span><div class="bar-track"><div id="b_pg1" class="bar-fill" style="background:#0d9488;width:0%"></div></div><span id="v_pg1" class="bar-val">0%</span></div>
+        <div class="bar-row"><span class="bar-lbl">CP-PG2 (HFrEF/CAD)</span><div class="bar-track"><div id="b_pg2" class="bar-fill" style="background:#2563eb;width:0%"></div></div><span id="v_pg2" class="bar-val">0%</span></div>
+        <div class="bar-row"><span class="bar-lbl">CP-PG3 (Atrial-RHD PH)</span><div class="bar-track"><div id="b_pg3" class="bar-fill" style="background:#dc2626;width:0%"></div></div><span id="v_pg3" class="bar-val">0%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. PETA 3 ARTIKEL Q1 -->
+  <section id="publikasi" class="card stack-sm">
+    <h2>7. Peta Publikasi 3 Artikel Jurnal Internasional Q1 (Zero Salami Slicing)</h2>
+    <div class="grid-3">
+      <div class="paper-card">
+        <div class="paper-tag">Artikel 3A &bull; Phenomapping &amp; Endemic PH</div>
+        <h3>Unsupervised Multichamber Phenomapping Reveals a Preserved-EF Rheumatic&ndash;Atrial Pulmonary Hypertension Phenotype</h3>
+        <p class="muted" style="font-size:13px">Fokus pada penemuan 3 fenotipe multiruang (<i>n</i>=1.609; ARI 0,908), karakterisasi CP-PG3 di populasi endemis RHD/AF, validasi non-sirkular, dan audit bias konsulen (<i>V</i>=0,0895). Target: <i>JACC: Cardiovasc Imaging</i> / <i>EHJ-CI</i>.</p>
+      </div>
+      <div class="paper-card">
+        <div class="paper-tag">Artikel 3B &bull; TR-Free AI Screening &amp; Equity</div>
+        <h3>Tricuspid Regurgitation-Free Machine Learning Screening for Severe RV&ndash;PA Uncoupling: Temporal Validation, Fairness &amp; DCA</h3>
+        <p class="muted" style="font-size:13px">Fokus pada arsitektur 2-tingkat bebas sinyal TR/PASP (AUROC 0,913 / 0,845), validasi temporal 2024&ndash;2026 (0,907), TreeSHAP, audit kesetaraan jenis kelamin/etiologi, dan DCA. Target: <i>Circ Cardiovasc Imaging</i> / <i>JASE</i>.</p>
+      </div>
+      <div class="paper-card">
+        <div class="paper-tag">Artikel 3C &bull; Longitudinal &amp; Real-World Deployment</div>
+        <h3>Longitudinal RV&ndash;PA Coupling Transitions and Real-World Deployment of TR-Free Screening in 7,491 Adults Without Measurable PASP</h3>
+        <p class="muted" style="font-size:13px">Fokus pada dinamika serial <i>incident uncoupling</i> (52,5%, driver E/e') vs <i>recoupling</i> (25,0%) serta validasi skrining dunia nyata pada 7.491 pasien tanpa sinyal TR. Target: <i>Eur J Heart Fail</i> / <i>ERJ Open Research</i>.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer>
+  <div class="container">Cardiovascular Research Dissertation &bull; Disertasi I (RV&ndash;PA Coupling &amp; TR-Free Screening) &bull; RSUD dr. Zainoel Abidin</div>
+</footer>
+<script>
+const D3_TRF = {"tier_a_with_tapse": {"features": ["tapse_cm", "lvef_teich_pct", "la_dim_mm", "ra_area_proxy_cm2", "rv_dim_mm", "ivc_exp_mm", "e_e_prime_ratio", "mr_grade", "ms_present", "dx_af_arrhythmia"], "medians": [2.0, 54.0, 35.0, 12.53, 28.0, 17.0, 14.6, 2.0, 0.0, 0.0], "mean": [1.9193880712625873, 50.50441518202943, 36.27265685515105, 13.808938807126259, 29.163903950426025, 16.86297443841983, 15.949580945003873, 1.4593338497288924, 0.08985282726568551, 0.1332300542215337], "scale": [0.44441661999441884, 18.323805902922576, 9.954584119579936, 6.329827540266518, 7.083844326683511, 4.313702895531753, 7.252729334506143, 1.2522992106607382, 0.28597079693221894, 0.33982319943414824], "coef": [-1.8652159739706449, 0.31565307679952503, 0.2609638786155029, 0.31388781958897083, 0.23734807751984047, 0.6976771182364526, 0.16583731601556745, 0.21615195403776877, 0.12469465869207834, -0.22984013852583565], "intercept": -0.5313995152653447, "test_auroc": 0.8739, "test_brier": 0.1377, "test_ece": 0.0697, "youden_threshold": 0.4911, "sens90_threshold": 0.1556}, "tier_b_no_tapse": {"features": ["lvef_teich_pct", "la_dim_mm", "ra_area_proxy_cm2", "rv_dim_mm", "ivc_exp_mm", "e_e_prime_ratio", "mr_grade", "ms_present", "dx_af_arrhythmia"], "medians": [54.0, 35.0, 12.53, 28.0, 17.0, 14.6, 2.0, 0.0, 0.0], "mean": [50.50441518202943, 36.27265685515105, 13.808938807126259, 29.163903950426025, 16.86297443841983, 15.949580945003873, 1.4593338497288924, 0.08985282726568551, 0.1332300542215337], "scale": [18.323805902922576, 9.954584119579936, 6.329827540266518, 7.083844326683511, 4.313702895531753, 7.252729334506143, 1.2522992106607382, 0.28597079693221894, 0.33982319943414824], "coef": [-0.20180131786674943, 0.23943683548784123, 0.4801529430481586, 0.30761039213386127, 0.648325612582381, 0.20454287318151732, -0.06815854580715955, 0.24540704998603202, -0.06422766662332173], "intercept": -0.42199612079623006, "test_auroc": 0.7575, "test_brier": 0.1968, "test_ece": 0.0589, "youden_threshold": 0.3664, "sens90_threshold": 0.2157}};
+const D3_GMM = {"features": ["lvef_teich_pct", "lvidd_mm", "lvmi_g_m2", "rwt_final", "la_dim_mm", "ra_area_proxy_cm2", "rv_dim_mm", "e_e_prime_ratio", "tapse_cm", "est_pasp_combined_mmhg"], "clip_lo": [15.95, 24.0, 29.015, 0.16025, 14.0, 3.5155, 14.0, 4.0825499999999995, 0.8, 22.808], "clip_hi": [87.0, 80.0, 305.9549999999997, 1.0194999999999983, 68.0, 41.55499999999956, 52.0, 48.36500000000001, 3.3, 119.92000000000007], "medians": [54.0, 49.0, 107.0, 0.399, 35.0, 12.64, 28.0, 14.9845, 2.0, 48.0], "yj_lambdas": [1.0084909897272116, 0.5686618868909912, 0.20783585682581215, -2.857745302470026, 0.36213460890496174, 0.020961502179452033, 0.08497020190395477, -0.08742124217674313, 1.0762882889165717, -0.4213697564666454], "scaler_mean": [51.70084684799719, 14.552121108724181, 7.888224736783247, 0.21345123049828554, 7.397238189869309, 2.691432004400965, 3.919072011396733, 2.4508233235633368, 2.01818236129722, 1.9160683652591035], "scaler_scale": [18.890116789498922, 2.008045366033087, 1.1013378500506126, 0.034517823742204044, 0.9724163629361199, 0.41881750466023043, 0.3091067587990515, 0.2998310445927886, 0.47860811192077957, 0.05557941990042068], "gmm_weights": [0.43520036056996136, 0.3557167409273861, 0.20908289850265252], "gmm_means": [[0.5645177278809569, -0.49880592760412623, -0.3871444882704684, 0.3369508569500827, -0.5140370370860846, -0.6524139304114221, -0.6406577757376889, -0.44149074380052783, 0.4840365949997572, -0.4903828072979516], [-1.0716127411333138, 0.9184779381833617, 0.6420297053027241, -0.6750417022303653, 0.35965446746119023, 0.3780671269739256, 0.4344756544579971, 0.6238927214625939, -0.4302903291576182, 0.1043319774772365], [0.6481270063728244, -0.5243731554407849, -0.28646672630719366, 0.44710734611918074, 0.45806706118384266, 0.7147689866901117, 0.5943299623107261, -0.14248967701355525, -0.2754478130199642, 0.843216469702933]], "gmm_covars": [[0.4669473908087783, 0.4095845109747475, 0.5845135280595174, 0.6921340756779071, 0.657632273108138, 0.5977739911457405, 0.6172888865862044, 0.8352689653105874, 0.5263769237895156, 0.6369960322334466], [0.24949146541380637, 0.41837617693475454, 0.5925724988732758, 0.7244870130927571, 0.5263967963137517, 0.6600758702915159, 0.7074174411567556, 0.8151982364085865, 0.8552534345880526, 0.7955881732352389], [0.3492844778995269, 0.9903775898868851, 1.4626692691670378, 0.8980686977203457, 1.5384947161867695, 0.7755081009209454, 0.7656746267475033, 0.569057985694552, 1.3535568586777829, 0.8732814819493694]], "labels": ["CP-PG1", "CP-PG2", "CP-PG3"], "cramers_v_operator": 0.0895, "jaccard_100boot": {"CP-PG1": 0.9183, "CP-PG2": 0.9099, "CP-PG3": 0.7764}};
+
+function yjTransform(x, lam){
+  if(x >= 0){
+    return Math.abs(lam) < 1e-12 ? Math.log1p(x) : (Math.pow(x + 1.0, lam) - 1.0) / lam;
+  } else {
+    const t = 2.0 - lam;
+    return Math.abs(t) < 1e-12 ? -Math.log1p(-x) : -(Math.pow(-x + 1.0, t) - 1.0) / t;
+  }
+}
+
+function predictD3TRFree(valsObj, modeKey){
+  const m = D3_TRF[modeKey];
+  let z = m.intercept;
+  for(let i=0;i<m.features.length;i++){
+    const f = m.features[i];
+    const v = Number.isFinite(valsObj[f]) ? valsObj[f] : m.medians[i];
+    z += m.coef[i] * ((v - m.mean[i]) / m.scale[i]);
+  }
+  return 1.0 / (1.0 + Math.exp(-z));
+}
+
+function predictD3GMM(rawArr){
+  const g = D3_GMM;
+  const z = [];
+  for(let j=0;j<g.features.length;j++){
+    let v = Number.isFinite(rawArr[j]) ? rawArr[j] : g.medians[j];
+    v = Math.max(g.clip_lo[j], Math.min(g.clip_hi[j], v));
+    const yt = yjTransform(v, g.yj_lambdas[j]);
+    z.push((yt - g.scaler_mean[j]) / g.scaler_scale[j]);
+  }
+  const logp = [];
+  for(let k=0;k<3;k++){
+    let lp = Math.log(g.gmm_weights[k]);
+    for(let j=0;j<z.length;j++){
+      const diff = z[j] - g.gmm_means[k][j];
+      const v = g.gmm_covars[k][j];
+      lp += -0.5 * (Math.log(2*Math.PI*v) + (diff*diff)/v);
+    }
+    logp.push(lp);
+  }
+  const mx = Math.max(...logp);
+  const ex = logp.map(v => Math.exp(v - mx));
+  const sm = ex.reduce((a,b)=>a+b, 0);
+  return ex.map(v => v / sm);
+}
+
+function calcD3(){
+  const mode = document.getElementById('d3_mode').value;
+  const g = id => parseFloat(document.getElementById(id).value);
+  const vals = {
+    tapse_cm: g('d3_tapse'), lvef_teich_pct: g('d3_lvef'), la_dim_mm: g('d3_la'),
+    ra_area_proxy_cm2: g('d3_ra'), rv_dim_mm: g('d3_rv'), ivc_exp_mm: g('d3_ivc'),
+    e_e_prime_ratio: g('d3_ee'), mr_grade: g('d3_mr'), ms_present: g('d3_ms'), dx_af_arrhythmia: g('d3_af')
+  };
+  const prob = predictD3TRFree(vals, mode);
+  const pct = (prob * 100).toFixed(1);
+  document.getElementById('d3_prob_val').textContent = pct + '%';
+  document.getElementById('d3_prob_bar').style.width = Math.min(100, prob*100).toFixed(1) + '%';
+  const badge = document.getElementById('d3_tier_badge');
+  const adv = document.getElementById('d3_advice');
+  if(prob >= 0.50){
+    badge.className = 'pill pill-red'; badge.textContent = 'Risiko Tinggi Severe Uncoupling (>=50%)';
+    document.getElementById('d3_prob_val').style.color = 'var(--danger)';
+    document.getElementById('d3_prob_bar').style.background = 'var(--danger)';
+    adv.innerHTML = '<b>Rekomendasi Klinis:</b> Sangat curiga <i>TAPSE/PASP &lt;0,36</i> meskipun sinyal TR tidak terukur. Prioritaskan evaluasi ulang jendela Doppler multi-view (subkostal/off-axis), <i>RV Free-Wall Strain</i>, optimasi dekongesti, atau rujukan hemodinamik/kateterisasi jantung kanan.';
+  } else if(prob >= 0.25){
+    badge.className = 'pill pill-warn'; badge.textContent = 'Risiko Menengah (25% - 49%)';
+    document.getElementById('d3_prob_val').style.color = 'var(--warn)';
+    document.getElementById('d3_prob_bar').style.background = 'var(--warn)';
+    adv.innerHTML = '<b>Rekomendasi Klinis:</b> Zona transisi penggandengan RV&ndash;PA. Pantau ketat tekanan pengisian kiri (E/e&prime;), ukuran IVC/RA, dan jadwalkan evaluasi ekokardiografi serial 3&ndash;6 bulan.';
+  } else {
+    badge.className = 'pill pill-ok'; badge.textContent = 'Risiko Rendah (<25%)';
+    document.getElementById('d3_prob_val').style.color = 'var(--ok)';
+    document.getElementById('d3_prob_bar').style.background = 'var(--ok)';
+    adv.innerHTML = '<b>Rekomendasi Klinis:</b> Probabilitas uncoupling berat rendah. Pertahankan tata laksana kardiologi standar sesuai etiologi dasar.';
+  }
+
+  // GMM exact phenogroup
+  const rawArr = [g('d3_lvef'), g('d3_lvidd'), g('d3_lvmi'), g('d3_rwt'), g('d3_la'), g('d3_ra'), g('d3_rv'), g('d3_ee'), g('d3_tapse'), g('d3_pasp')];
+  const probs = predictD3GMM(rawArr);
+  const titles = ['CP-PG1: Preserved Cardiopulmonary', 'CP-PG2: Biventricular HFrEF / Ischemic', 'CP-PG3: Preserved-EF Atrial-Rheumatic PH'];
+  const best = probs.indexOf(Math.max(...probs));
+  document.getElementById('d3_pg_title').textContent = 'Fenotipe Dominan: ' + titles[best];
+  [0,1,2].forEach(i => {
+    const p = (probs[i]*100).toFixed(1) + '%';
+    document.getElementById('b_pg'+(i+1)).style.width = p;
+    document.getElementById('v_pg'+(i+1)).textContent = p;
+  });
+}
+
+function loadD3Preset(p){
+  const presets = {
+    pg1: {tapse:2.2, lvef:64, la:31, ra:9.0, rv:24, ivc:14, ee:10.5, mr:0, ms:0, af:0, lvidd:44, lvmi:88, rwt:0.44, pasp:38},
+    pg2: {tapse:1.5, lvef:28, la:41, ra:16.5, rv:33, ivc:20, ee:22.0, mr:2, ms:0, af:0, lvidd:61, lvmi:142, rwt:0.30, pasp:54},
+    pg3: {tapse:1.6, lvef:63, la:44, ra:19.5, rv:34, ivc:20, ee:14.0, mr:2, ms:1, af:1, lvidd:44, lvmi:95, rwt:0.44, pasp:66}
+  };
+  const x = presets[p];
+  document.getElementById('d3_tapse').value = x.tapse;
+  document.getElementById('d3_lvef').value = x.lvef;
+  document.getElementById('d3_la').value = x.la;
+  document.getElementById('d3_ra').value = x.ra;
+  document.getElementById('d3_rv').value = x.rv;
+  document.getElementById('d3_ivc').value = x.ivc;
+  document.getElementById('d3_ee').value = x.ee;
+  document.getElementById('d3_mr').value = x.mr;
+  document.getElementById('d3_ms').value = x.ms;
+  document.getElementById('d3_af').value = x.af;
+  document.getElementById('d3_lvidd').value = x.lvidd;
+  document.getElementById('d3_lvmi').value = x.lvmi;
+  document.getElementById('d3_rwt').value = x.rwt;
+  document.getElementById('d3_pasp').value = x.pasp;
+  calcD3();
+}
+calcD3();
+</script>
+<script>
+(function(){
+  const saved = localStorage.getItem('crd_theme');
+  if(saved) document.documentElement.setAttribute('data-theme', saved);
+})();
+function toggleTheme(){
+  const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', cur);
+  localStorage.setItem('crd_theme', cur);
+}
+function openZoom(src){
+  const m = document.getElementById('imgModal');
+  const i = document.getElementById('imgModalSrc');
+  if(m && i){ i.src = src; m.classList.add('open'); }
+}
+function closeZoom(){
+  const m = document.getElementById('imgModal');
+  if(m) m.classList.remove('open');
+}
+</script>
+<div id="imgModal" class="modal-bg" onclick="closeZoom()"><img id="imgModalSrc" alt="Enlarged figure"/></div>
+</body>
+</html>

@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Disertasi II: Mekanika Miokardial 17-Segmen CAD — Cardiovascular Research Dissertation</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="index.html" style="text-decoration:none;color:inherit">
+      <div class="brand-badge">CRD</div>
+      <div>
+        <div class="brand-kicker">Cardiovascular Research Dissertation &bull; Disertasi II &mdash; Mekanika Miokardial 17-Segmen CAD</div>
+        <div class="brand-title">Portal Disertasi Ilmu Kedokteran &mdash; Kardiologi</div>
+      </div>
+    </a>
+    <div class="header-actions">
+      <a class="btn " href="index.html">Beranda</a>
+      <a class="btn " href="disertasi-rvpa.html">Disertasi I: RV&ndash;PA Coupling</a>
+      <a class="btn btn-primary" href="disertasi-cad17.html">Disertasi II: Mekanika 17-Segmen CAD</a>
+      <button class="btn" onclick="toggleTheme()" title="Ganti Tema Terang/Gelap">&#9680; Tema</button>
+    </div>
+  </div>
+</header>
+<main class="container stack">
+
+  <!-- HERO -->
+  <section class="card stack-sm" style="border-top:4px solid var(--accent)">
+    <div class="pills">
+      <span class="pill">Disertasi II &bull; Ilmu Kedokteran (Kardiologi Koroner)</span>
+      <span class="pill pill-teal">n = 4.069 Dewasa CAD Lengkap 17/17 Segmen</span>
+      <span class="pill pill-ok">2.529 RWMA+ &bull; 2.299 Paired Biplane &bull; 422 Serial</span>
+      <span class="pill pill-warn">Zero Timing Leakage</span>
+    </div>
+    <h1>Fenotipe Mekanika Miokardial 17-Segmen pada Penyakit Jantung Koroner: Pemetaan Topografi Iskemik, Risiko Komplikasi Mekanik, dan Prediksi Pemulihan Kontraktilitas Regional</h1>
+    <p class="muted" style="margin:2px 0 6px"><i>17-Segment Myocardial Mechanics Phenotypes in Coronary Artery Disease: Ischemic Topographic Mapping, Mechanical Complication Risk, and Regional Contractility Recovery Prediction</i></p>
+    <div class="grid-4">
+      <div class="kpi"><div class="kpi-val">0,925</div><div class="kpi-lbl">Subsample ARI 4 Arketipe Koroner Murni 17-Segmen</div></div>
+      <div class="kpi"><div class="kpi-val kpi-val-red">8,88&times;</div><div class="kpi-lbl">Adj. OR Trombus LV pada PG3 Apikal-LAD (<i>p</i>=0,00002)</div></div>
+      <div class="kpi"><div class="kpi-val kpi-val-teal">1,75&times;</div><div class="kpi-lbl">Adj. OR MR Iskemik RCA vs LAD pd EF &amp; WMSI Identik</div></div>
+      <div class="kpi"><div class="kpi-val">0,786</div><div class="kpi-lbl">CV AUROC Prediksi Normalisasi Total WMSI=1,00 (<i>n</i>=310)</div></div>
+    </div>
+    <nav class="nav-tabs">
+      <a class="nav-tab" href="#medis">1. Landasan Kedokteran</a>
+      <a class="nav-tab" href="#alur">2. Alur Prosedur</a>
+      <a class="nav-tab" href="#konseptual">3. Kerangka Konseptual &amp; H1&ndash;H4</a>
+      <a class="nav-tab" href="#analisis">4. Bagan Analisis Data</a>
+      <a class="nav-tab" href="#hasil">5. Hasil Empiris &amp; Bullseye</a>
+      <a class="nav-tab" href="#kalkulator">6. Kalkulator Bullseye 17-Segmen Interaktif</a>
+      <a class="nav-tab" href="#publikasi">7. Peta 3 Artikel Q1</a>
+    </nav>
+  </section>
+
+  <!-- 1. LANDASAN KEDOKTERAN -->
+  <section id="medis" class="card stack-sm">
+    <h2>1. Landasan Ilmu Kedokteran &amp; Patofisiologi Mekanika Koroner 17-Segmen</h2>
+    <div class="grid-2">
+      <div class="med-box">
+        <h3>&#10084; Mengapa Global LVEF &amp; WMSI Saja Tidak Cukup?</h3>
+        <p>Penyakit Jantung Koroner (CAD) adalah penyakit <b>regional yang mengikuti anatomi teritori arteri koroner (LAD, LCx, RCA)</b>. Dua pasien dengan LVEF 48% dan WMSI 1,35 identik dapat memiliki risiko komplikasi mekanik yang bertolak belakang drastis tergantung <i>lokasi</i> miokardium yang terganggu. Mereduksi matriks 17-segmen AHA menjadi satu angka global (LVEF atau WMSI rata-rata) menghilangkan informasi topografis paling krusial bagi klinisi.</p>
+      </div>
+      <div class="med-box">
+        <h3>&#9888; Paradoks <i>Papillary Muscle Tethering</i> pada Teritori RCA</h3>
+        <p>Otot papilaris posteromedial hanya mendapat suplai darah tunggal dari cabang <i>posterior descending artery</i> (RCA/LCx dominan), berbeda dengan otot papilaris anterolateral yang mendapat suplai ganda (LAD + LCx). Akibatnya, infark inferior-posterior (<b>CAD-PG1 RCA</b>) memicu traksi asimetris daun katup mitral (<i>tethering</i>) dan <b>Regurgitasi Mitral Iskemik jauh lebih sering (+37% relatif; Adj. OR 1,75)</b> dibanding infark anterior ringan-sedang (<b>CAD-PG2 LAD</b>) pada LVEF dan WMSI yang identik.</p>
+      </div>
+      <div class="med-box">
+        <h3>&#129658; Trias Virchow Apikal &amp; Distorsi Geometrik Teichholz</h3>
+        <p>Akinesia apikal-anterior LAD yang luas (<b>CAD-PG3</b>) memicu stasis aliran darah vorteks apikal, cedera endokardium, dan hiperkoagulabilitas (<i>Trias Virchow</i>), melipatgandakan risiko <b>Trombus LV hingga 8,88&times;</b> bahkan ketika LVEF global sudah dikontrol (<i>LVEF p=0,80</i>!). Selain itu, rumus M-mode Teichholz mengasumsikan geometri elipsoid seragam di basal; pada CAD fokal (PG1&ndash;PG3), dinding basal yang masih bergerak menipu Teichholz hingga <b>33% salah klasifikasi kategori gagal jantung</b> (42,3% HFrEF Biplane lolos terklasifikasi naik pada PG2).</p>
+      </div>
+      <div class="med-box">
+        <h3>&#128300; Miokardium <i>Stunned/Hibernating</i> vs Skar Transmural</h3>
+        <p>Segmen hipokinetik (skor 2) mencerminkan miokardium viabel (<i>stunned/hibernating</i>) yang berpotensi pulih total (<b>WMSI = 1,00</b>) pascarevaskularisasi dan terapi optimal, sedangkan akinesia luas (skor 3) mencerminkan skar transmural yang rentan terhadap dilatasi eksentrik (&Delta;LVIDd &ge;+10%). Analisis multi-visit <b>MixedLM (737 pemeriksaan)</b> bahkan mengungkap sinyal bahaya baru: <b>CAD-PG2 (Mild&ndash;Mod Anterior LAD)</b> mengalami <b>perburukan WMSI progresif +0,061/tahun (<i>p</i>=0,002)</b> jika iskemia anterior tidak ditangani agresif.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. BAGAN ALUR PROSEDUR -->
+  <section id="alur" class="card stack-sm">
+    <h2>2. Bagan Alur Prosedur Penelitian</h2>
+    <p class="muted">Alur seleksi 4.069 dewasa CAD lengkap 17/17 segmen, pemetaan 4 arketipe koroner murni 17-segmen, evaluasi 3 komplikasi mekanik &amp; bias Teichholz (<i>n</i>=2.299 berpasangan), hingga prediksi longitudinal pemulihan WMSI, dilatasi LV, Kaplan&ndash;Meier, dan MixedLM.</p>
+    <div class="svg-wrap"><svg viewBox="0 0 1040 305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bagan Alur Prosedur Penelitian Disertasi Mekanika 17-Segmen CAD">
+  <defs>
+    <marker id="d4Blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e40af"/></marker>
+    <marker id="d4Teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker>
+    <marker id="d4Red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/></marker>
+  </defs>
+  <rect x="14" y="20" width="175" height="92" rx="10" fill="var(--svg-box)" stroke="#1e40af" stroke-width="2"/>
+  <text x="101" y="40" text-anchor="middle" font-size="11.2" font-weight="800" fill="#1e40af">TAHAP 1: REGISTRI</text>
+  <text x="101" y="59" text-anchor="middle" font-size="10.8" font-weight="700" fill="var(--svg-text)">13.745 Pemeriksaan</text>
+  <text x="101" y="76" text-anchor="middle" font-size="10" fill="var(--svg-sub)">11.234 Pasien Unik (2019-26)</text>
+  <text x="101" y="94" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">Ekstraksi 17 Segmen AHA</text>
+  <line x1="189" y1="66" x2="225" y2="66" stroke="#1e40af" stroke-width="2" marker-end="url(#d4Blue)"/>
+
+  <rect x="230" y="20" width="190" height="92" rx="10" fill="var(--svg-box)" stroke="#0f766e" stroke-width="2"/>
+  <text x="325" y="40" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f766e">TAHAP 2: KOHORT CAD 17-SEG</text>
+  <text x="325" y="59" text-anchor="middle" font-size="10.8" font-weight="700" fill="var(--svg-text)">n = 4.069 Dewasa CAD Unik</text>
+  <text x="325" y="76" text-anchor="middle" font-size="9.8" fill="var(--svg-sub)">Lengkap 17/17 Segmen (Non-PJB)</text>
+  <text x="325" y="94" text-anchor="middle" font-size="10" font-weight="800" fill="#0f766e">2.529 RWMA+ | 1.540 Normo</text>
+
+  <!-- Longitudinal branch below -->
+  <line x1="325" y1="112" x2="325" y2="188" stroke="#0f766e" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#d4Teal)"/>
+  <rect x="210" y="194" width="230" height="92" rx="10" fill="var(--soft2)" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="325" y="214" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">KOHORT SERIAL CAD (&ge;30 HARI)</text>
+  <text x="325" y="233" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">n = 422 CAD | n = 310 RWMA+</text>
+  <text x="325" y="250" text-anchor="middle" font-size="9.8" fill="var(--svg-sub)">Total 737 Pemeriksaan Multi-Visit</text>
+  <text x="325" y="268" text-anchor="middle" font-size="9.6" fill="var(--svg-sub)">55 WMSI Norm (1,0) | 127 Dilatasi &ge;10%</text>
+
+  <!-- Branch A: 17-Seg Clustering -->
+  <line x1="420" y1="48" x2="464" y2="48" stroke="#1e40af" stroke-width="2" marker-end="url(#d4Blue)"/>
+  <rect x="470" y="12" width="256" height="82" rx="10" fill="var(--soft)" stroke="#1e40af" stroke-width="2"/>
+  <text x="598" y="31" text-anchor="middle" font-size="11" font-weight="800" fill="#1e40af">TAHAP 3A: FENOTIPE 17-SEG (ART 4A)</text>
+  <text x="598" y="49" text-anchor="middle" font-size="10.2" fill="var(--svg-text)">K-Means K=4 Murni 17 Segmen (0 EF/MR)</text>
+  <text x="598" y="65" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1e40af">Subsample ARI = 0,925 | Cramer V = 0,147</text>
+  <text x="598" y="81" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">PG1 RCA | PG2 Mod-LAD | PG3 Apical-LAD | PG4 Diffuse</text>
+
+  <!-- Branch B: Mechanical Complications -->
+  <line x1="420" y1="86" x2="464" y2="140" stroke="#b91c1c" stroke-width="2" marker-end="url(#d4Red)"/>
+  <rect x="470" y="106" width="256" height="88" rx="10" fill="var(--soft-red)" stroke="#b91c1c" stroke-width="2"/>
+  <text x="598" y="125" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">TAHAP 3B: KOMPLIKASI &amp; BIAS (ART 4B)</text>
+  <text x="598" y="143" text-anchor="middle" font-size="10" fill="var(--svg-text)">Trombus LV: PG3 Apikal aOR 8,88&times; (p=0,00002)</text>
+  <text x="598" y="159" text-anchor="middle" font-size="10" fill="var(--svg-text)">Ischemic MR: RCA vs LAD aOR 1,75&times; (p=0,00004)</text>
+  <text x="598" y="176" text-anchor="middle" font-size="9.8" fill="var(--svg-sub)">Bias Teichholz vs Biplane (n=2.299): 33% Miss HF</text>
+
+  <!-- Stage 4 -->
+  <line x1="726" y1="53" x2="762" y2="85" stroke="#1e40af" stroke-width="2" marker-end="url(#d4Blue)"/>
+  <line x1="726" y1="150" x2="762" y2="140" stroke="#b91c1c" stroke-width="2" marker-end="url(#d4Red)"/>
+  <line x1="440" y1="240" x2="762" y2="240" stroke="#0f766e" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#d4Teal)"/>
+
+  <rect x="768" y="20" width="256" height="266" rx="12" fill="var(--svg-box)" stroke="#6d28d9" stroke-width="2"/>
+  <text x="896" y="43" text-anchor="middle" font-size="11.2" font-weight="800" fill="#6d28d9">TAHAP 4: PEMULIHAN &amp; SURVIVAL</text>
+
+  <rect x="784" y="56" width="224" height="62" rx="8" fill="var(--card)" stroke="var(--svg-stroke)"/>
+  <text x="896" y="74" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--svg-text)">ML Pemulihan WMSI = 1,00 (n=310)</text>
+  <text x="896" y="90" text-anchor="middle" font-size="9.7" fill="#047857" font-weight="700">RF +17-Seg CV AUROC = 0,786</text>
+  <text x="896" y="106" text-anchor="middle" font-size="9.4" fill="var(--svg-sub)">LGBM naik +0,043 dgn gradien apeks-basal</text>
+
+  <rect x="784" y="128" width="224" height="62" rx="8" fill="var(--card)" stroke="var(--svg-stroke)"/>
+  <text x="896" y="146" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--svg-text)">ML Dilatasi LV &ge;+10% (n=422)</text>
+  <text x="896" y="162" text-anchor="middle" font-size="9.7" fill="#b91c1c" font-weight="700">XGBoost 0,712 | Bedside OOF 0,728</text>
+  <text x="896" y="178" text-anchor="middle" font-size="9.4" fill="var(--svg-sub)">Zero timing leakage (tanpa waktu FU)</text>
+
+  <rect x="784" y="200" width="224" height="72" rx="8" fill="var(--card)" stroke="var(--svg-stroke)"/>
+  <text x="896" y="218" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--svg-text)">Kaplan-Meier &amp; Multi-Visit MixedLM</text>
+  <text x="896" y="234" text-anchor="middle" font-size="9.7" fill="#1e40af" font-weight="700">KM WMSI Norm Log-Rank p = 0,0162</text>
+  <text x="896" y="250" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">PG2 LAD memburuk +0,061/thn (p=0,002)</text>
+  <text x="896" y="264" text-anchor="middle" font-size="9.2" fill="var(--svg-sub)">Interaksi waktu PG2 vs PG4 p=0,0035</text>
+</svg></div>
+  </section>
+
+  <!-- 3. KERANGKA KONSEPTUAL & HIPOTESIS -->
+  <section id="konseptual" class="card stack-sm">
+    <h2>3. Kerangka Konseptual (Model Penelitian) &amp; Pengujian Hipotesis H1&ndash;H4</h2>
+    <div class="svg-wrap"><svg viewBox="0 0 1040 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kerangka Konseptual dan Hipotesis Disertasi Mekanika 17-Segmen CAD">
+  <defs>
+    <marker id="kBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e40af"/></marker>
+    <marker id="kRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/></marker>
+  </defs>
+  <!-- Left: Independent Variables -->
+  <rect x="14" y="16" width="250" height="316" rx="12" fill="var(--soft)" stroke="#1e40af" stroke-width="2"/>
+  <text x="139" y="38" text-anchor="middle" font-size="11.4" font-weight="800" fill="#1e40af">VARIABEL INDEPENDEN (17-SEGMEN)</text>
+  <rect x="28" y="54" width="222" height="64" rx="8" fill="var(--card)" stroke="var(--svg-stroke)"/>
+  <text x="139" y="72" text-anchor="middle" font-size="10.4" font-weight="700" fill="var(--svg-text)">1. Beban Teritori Koroner AHA</text>
+  <text x="139" y="88" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">LAD (7 segmen), LCx (5 segmen),</text>
+  <text x="139" y="103" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">RCA (5 segmen) &bull; Skor 1=Norm, 2=Hipo, 3=Akin</text>
+
+  <rect x="28" y="128" width="222" height="64" rx="8" fill="var(--card)" stroke="var(--svg-stroke)"/>
+  <text x="139" y="146" text-anchor="middle" font-size="10.4" font-weight="700" fill="var(--svg-text)">2. Gradien Longitudinal &amp; Skar</text>
+  <text x="139" y="162" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">Gradien Apeks &minus; Basal (Apex-Minus-Base)</text>
+  <text x="139" y="177" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">Fraksi Akinesia (Skor 3) vs Hipokinesia (2)</text>
+
+  <rect x="28" y="202" width="222" height="60" rx="8" fill="var(--card)" stroke="var(--svg-stroke)"/>
+  <text x="139" y="220" text-anchor="middle" font-size="10.4" font-weight="700" fill="var(--svg-text)">3. Geometri Global &amp; Hemodinamik</text>
+  <text x="139" y="236" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">LVEF Teichholz/Biplane, LVIDd, RWT, LA</text>
+  <text x="139" y="250" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">E/e&prime;, TAPSE, Derajat MR</text>
+
+  <rect x="28" y="272" width="222" height="46" rx="8" fill="var(--soft-warn)" stroke="#b45309"/>
+  <text x="139" y="290" text-anchor="middle" font-size="10" font-weight="800" fill="#b45309">KOVARIAT PENYESUAIAN</text>
+  <text x="139" y="306" text-anchor="middle" font-size="9.4" fill="var(--svg-sub)">Usia, Jenis Kelamin, DM, HT, Operator</text>
+
+  <!-- Center: 4 Archetypes & Pathophysiology -->
+  <rect x="348" y="28" width="286" height="292" rx="12" fill="var(--soft2)" stroke="#0f766e" stroke-width="2.2"/>
+  <text x="491" y="50" text-anchor="middle" font-size="11.4" font-weight="800" fill="#0f766e">4 ARKETIPE KORONER &amp; MEKANISME</text>
+
+  <rect x="364" y="64" width="254" height="54" rx="8" fill="var(--card)" stroke="#0d9488"/>
+  <text x="491" y="81" text-anchor="middle" font-size="10.3" font-weight="800" fill="#0f766e">CAD-PG1: Inferior-Posterior RCA (n=761)</text>
+  <text x="491" y="96" text-anchor="middle" font-size="9.3" fill="var(--svg-sub)">Tarikan M. Papilaris Posteromedial &rarr; MR Iskemik</text>
+  <text x="491" y="110" text-anchor="middle" font-size="9.2" fill="var(--svg-sub)">WMSI 1,35 | EF 49% | MR &ge;2 = 29,0%</text>
+
+  <rect x="364" y="126" width="254" height="54" rx="8" fill="var(--card)" stroke="#2563eb"/>
+  <text x="491" y="143" text-anchor="middle" font-size="10.3" font-weight="800" fill="#1e40af">CAD-PG2: Mild-Mod Anterior LAD (n=609)</text>
+  <text x="491" y="158" text-anchor="middle" font-size="9.3" fill="var(--svg-sub)">Iskemia Anterior Fokal &rarr; Risiko Progresi Laten</text>
+  <text x="491" y="172" text-anchor="middle" font-size="9.2" fill="var(--svg-sub)">WMSI 1,35 | EF 48% | Bias Teichholz Tertinggi</text>
+
+  <rect x="364" y="188" width="254" height="54" rx="8" fill="var(--card)" stroke="#d97706"/>
+  <text x="491" y="205" text-anchor="middle" font-size="10.3" font-weight="800" fill="#b45309">CAD-PG3: Severe Apical-LAD (n=487)</text>
+  <text x="491" y="220" text-anchor="middle" font-size="9.3" fill="var(--svg-sub)">Trias Virchow: Stasis Apikal Akinetik &rarr; Trombus</text>
+  <text x="491" y="234" text-anchor="middle" font-size="9.2" fill="var(--svg-sub)">WMSI 2,00 | EF 38% | Trombus 6,6% (aOR 8,9&times;)</text>
+
+  <rect x="364" y="250" width="254" height="54" rx="8" fill="var(--card)" stroke="#dc2626"/>
+  <text x="491" y="267" text-anchor="middle" font-size="10.3" font-weight="800" fill="#b91c1c">CAD-PG4: Diffuse Multivessel (n=672)</text>
+  <text x="491" y="282" text-anchor="middle" font-size="9.3" fill="var(--svg-sub)">Disfungsi Global &amp; Dilatasi Eksentrik</text>
+  <text x="491" y="296" text-anchor="middle" font-size="9.2" fill="var(--svg-sub)">WMSI 2,47 | EF 28% | MR 60,7% | HF 46%</text>
+
+  <!-- Arrows Left -> Center -->
+  <line x1="264" y1="100" x2="344" y2="100" stroke="#1e40af" stroke-width="2" marker-end="url(#kBlue)"/>
+  <rect x="274" y="82" width="58" height="17" rx="4" fill="#1e40af"/>
+  <text x="303" y="94" text-anchor="middle" font-size="9.2" font-weight="800" fill="#fff">H1 (Terbukti)</text>
+
+  <line x1="264" y1="220" x2="344" y2="220" stroke="#b91c1c" stroke-width="2" marker-end="url(#kRed)"/>
+  <rect x="274" y="202" width="58" height="17" rx="4" fill="#b91c1c"/>
+  <text x="303" y="214" text-anchor="middle" font-size="9.2" font-weight="800" fill="#fff">H2 (Terbukti)</text>
+
+  <!-- Right: Outcomes -->
+  <rect x="720" y="16" width="306" height="316" rx="12" fill="var(--soft-purple)" stroke="#6d28d9" stroke-width="2"/>
+  <text x="873" y="38" text-anchor="middle" font-size="11.4" font-weight="800" fill="#6d28d9">LUARAN KLINIS &amp; PROGNOSTIK</text>
+
+  <rect x="736" y="54" width="274" height="58" rx="8" fill="var(--card)" stroke="#b91c1c"/>
+  <text x="873" y="72" text-anchor="middle" font-size="10.3" font-weight="800" fill="#b91c1c">1. Trombus Intrakavitas LV</text>
+  <text x="873" y="88" text-anchor="middle" font-size="9.6" fill="var(--svg-sub)">PG3 vs PG1: aOR 8,88 (p=0,00002; EF p=0,80)</text>
+  <text x="873" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-text)">17-Seg Topography CV AUROC = 0,770</text>
+
+  <rect x="736" y="122" width="274" height="58" rx="8" fill="var(--card)" stroke="#0f766e"/>
+  <text x="873" y="140" text-anchor="middle" font-size="10.3" font-weight="800" fill="#0f766e">2. Regurgitasi Mitral Iskemik (&ge;2)</text>
+  <text x="873" y="156" text-anchor="middle" font-size="9.6" fill="var(--svg-sub)">RCA (PG1) vs LAD (PG2) pd EF &amp; WMSI identik:</text>
+  <text x="873" y="170" text-anchor="middle" font-size="9.6" font-weight="700" fill="#0f766e">Adj. OR = 1,75 (CI 1,34&ndash;2,28; p=0,00004)</text>
+
+  <rect x="736" y="190" width="274" height="58" rx="8" fill="var(--card)" stroke="#1e40af"/>
+  <text x="873" y="208" text-anchor="middle" font-size="10.3" font-weight="800" fill="#1e40af">3. Distorsi Teichholz vs Biplane</text>
+  <text x="873" y="224" text-anchor="middle" font-size="9.6" fill="var(--svg-sub)">Salah Klasifikasi HF: 33,0% PG2 &amp; 28,5% PG1</text>
+  <text x="873" y="238" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">42,3% HFrEF Biplane lolos naik pada PG2</text>
+
+  <rect x="736" y="258" width="274" height="62" rx="8" fill="var(--card)" stroke="#6d28d9"/>
+  <text x="873" y="276" text-anchor="middle" font-size="10.3" font-weight="800" fill="#6d28d9">4. Pemulihan WMSI &amp; Remodeling</text>
+  <text x="873" y="292" text-anchor="middle" font-size="9.6" fill="var(--svg-sub)">Norm WMSI=1,00: RF AUROC 0,786 (KM p=0,016)</text>
+  <text x="873" y="307" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">Dilatasi &ge;10%: AUROC 0,728 | PG2 +0,061/thn</text>
+
+  <!-- Arrows Center -> Right -->
+  <line x1="634" y1="115" x2="716" y2="95" stroke="#b91c1c" stroke-width="2" marker-end="url(#kRed)"/>
+  <rect x="645" y="84" width="60" height="17" rx="4" fill="#b91c1c"/>
+  <text x="675" y="96" text-anchor="middle" font-size="9.2" font-weight="800" fill="#fff">H3 (Terbukti)</text>
+
+  <line x1="634" y1="260" x2="716" y2="285" stroke="#1e40af" stroke-width="2" marker-end="url(#kBlue)"/>
+  <rect x="645" y="253" width="60" height="17" rx="4" fill="#1e40af"/>
+  <text x="675" y="265" text-anchor="middle" font-size="9.2" font-weight="800" fill="#fff">H4 (Terbukti)</text>
+</svg></div>
+    <div class="table-wrap" style="margin-top:8px">
+      <table>
+        <thead><tr><th>Kode</th><th>Rumusan Hipotesis Ilmiah Kedokteran</th><th>Hasil Uji Empiris RSUDZA</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><span class="hyp-badge">H1</span></td><td>Klasterisasi murni 17 skor segmen AHA (tanpa LVEF/MR/klinis) menghasilkan 4 arketipe topografi koroner stabil sesuai anatomi vaskular.</td><td>K-Means <i>K</i>=4 mencapai <b>Subsample ARI 0,925</b> (<i>n</i>=2.529; <i>Cram&eacute;r V</i> operator 0,147): <b>PG1 RCA</b> (<i>n</i>=761), <b>PG2 Mod-LAD</b> (<i>n</i>=609), <b>PG3 Apical-LAD</b> (<i>n</i>=487), <b>PG4 Diffuse</b> (<i>n</i>=672).</td><td><span class="hyp-badge hyp-ok">Terbukti Kuat</span></td></tr>
+          <tr><td><span class="hyp-badge">H2</span></td><td>Topografi 17-segmen memprediksi Trombus LV dan MR Iskemik secara independen melampaui LVEF dan WMSI global.</td><td><b>Trombus LV</b>: PG3 vs PG1 <b>aOR 8,88</b> (<i>p</i>=0,00002), sementara LVEF menjadi tidak signifikan (<i>p</i>=0,796); 17-Seg AUROC <b>0,770</b>. <b>MR Iskemik &ge;2</b>: RCA (PG1) vs LAD (PG2) <b>aOR 1,75</b> (<i>p</i>=0,00004) pada EF &amp; WMSI identik.</td><td><span class="hyp-badge hyp-ok">Terbukti Kuat</span></td></tr>
+          <tr><td><span class="hyp-badge">H3</span></td><td>CAD fokal menimbulkan distorsi geometrik Teichholz vs Biplane yang jauh lebih berat daripada CAD difus global.</td><td>Pada <b>2.299 pasien CAD berpasangan</b> (Kruskal <i>p</i>&lt;10<sup>&minus;6</sup>): salah klasifikasi HF mencapai <b>33,0% (PG2)</b>, <b>28,5% (PG1)</b>, <b>23,0% (PG3)</b> vs hanya <b>2,8% (PG4)</b>; 42,3% HFrEF Biplane lolos naik pada PG2.</td><td><span class="hyp-badge hyp-ok">Terbukti Kuat</span></td></tr>
+          <tr><td><span class="hyp-badge">H4</span></td><td>Penambahan fitur mekanika 17-segmen meningkatkan akurasi prediksi pemulihan WMSI &amp; dilatasi LV serta membedakan kurva survival antar-arketipe.</td><td><b>Normalisasi WMSI=1,00</b>: RF <b>CV AUROC 0,786</b> (LGBM +0,043 dgn fitur 17-seg; KM Log-Rank <b><i>p</i>=0,0162</b>). <b>Dilatasi LV &ge;10%</b>: XGB <b>0,712</b> (Bedside OOF <b>0,728</b>). <b>MixedLM</b>: PG2 LAD memburuk <b>+0,061/thn (<i>p</i>=0,002)</b>.</td><td><span class="hyp-badge hyp-ok">Terbukti Kuat</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. BAGAN ANALISIS DATA -->
+  <section id="analisis" class="card stack-sm">
+    <h2>4. Bagan Analisis Data &amp; Arsitektur Pemodelan Longitudinal</h2>
+    <div class="svg-wrap"><svg viewBox="0 0 1040 248" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bagan Analisis Data Disertasi Mekanika 17-Segmen CAD">
+  <defs><marker id="mArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker></defs>
+  <rect x="12" y="18" width="192" height="212" rx="10" fill="var(--svg-box)" stroke="#1e40af" stroke-width="1.8"/>
+  <text x="108" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#1e40af">1. EKSTRAKSI 17-SEGMEN</text>
+  <text x="108" y="62" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">Filter CAD + 17/17 Lengkap</text>
+  <text x="108" y="80" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">Rekayasa Fitur Regional:</text>
+  <text x="108" y="98" text-anchor="middle" font-size="9.4" fill="var(--svg-sub)">WMSI-LAD / LCx / RCA</text>
+  <text x="108" y="114" text-anchor="middle" font-size="9.4" fill="var(--svg-sub)">Gradien Apeks &minus; Basal</text>
+  <text x="108" y="130" text-anchor="middle" font-size="9.4" fill="var(--svg-sub)">Fraksi Akinesia vs Hipokinesia</text>
+  <text x="108" y="152" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">Peta Bullseye Polar AHA</text>
+  <text x="108" y="170" text-anchor="middle" font-size="9.4" fill="var(--svg-sub)">Prevalensi &ge;2 &amp; Akinesia &ge;3</text>
+  <text x="108" y="194" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">n = 4.069 (2.529 RWMA+)</text>
+
+  <line x1="204" y1="124" x2="224" y2="124" stroke="#475569" stroke-width="1.8" marker-end="url(#mArr)"/>
+
+  <rect x="228" y="18" width="192" height="212" rx="10" fill="var(--svg-box)" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="324" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">2. PHENOMAPPING MURNI</text>
+  <text x="324" y="62" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">Hanya 17 Skor Segmen AHA</text>
+  <text x="324" y="80" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">K-Means vs Ward vs GMM</text>
+  <text x="324" y="98" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f766e">K=4 Subsample ARI = 0,925</text>
+  <text x="324" y="116" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">100-Bootstrap Jaccard:</text>
+  <text x="324" y="132" text-anchor="middle" font-size="9.3" fill="var(--svg-sub)">0,883 / 0,790 / 0,667 / 0,829</text>
+  <text x="324" y="154" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">Uji Head-to-Head RCA vs LAD</text>
+  <text x="324" y="172" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">Audit Bias Operator Konsulen</text>
+  <text x="324" y="194" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">Cramer's V = 0,1465</text>
+
+  <line x1="420" y1="124" x2="440" y2="124" stroke="#475569" stroke-width="1.8" marker-end="url(#mArr)"/>
+
+  <rect x="444" y="18" width="192" height="212" rx="10" fill="var(--svg-box)" stroke="#b91c1c" stroke-width="1.8"/>
+  <text x="540" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">3. KOMPLIKASI &amp; DISTORSI</text>
+  <text x="540" y="62" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">Regresi Logistik Multivariabel</text>
+  <text x="540" y="78" text-anchor="middle" font-size="9.4" fill="var(--svg-sub)">Adj: Usia, Sex, LVEF, LVIDd</text>
+  <text x="540" y="98" text-anchor="middle" font-size="9.6" font-weight="700" fill="#b91c1c">Trombus PG3 aOR = 8,88&times;</text>
+  <text x="540" y="116" text-anchor="middle" font-size="9.6" font-weight="700" fill="#0f766e">MR RCA vs LAD aOR = 1,75&times;</text>
+  <text x="540" y="140" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">Teichholz vs Biplane (n=2.299)</text>
+  <text x="540" y="156" text-anchor="middle" font-size="9.4" fill="var(--svg-sub)">Mean Bias, MAE, Kruskal p</text>
+  <text x="540" y="174" text-anchor="middle" font-size="9.4" fill="var(--svg-sub)">Salah Klasifikasi Kategori HF</text>
+  <text x="540" y="194" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">HFrEF Miss hingga 42,3%</text>
+
+  <line x1="636" y1="124" x2="656" y2="124" stroke="#475569" stroke-width="1.8" marker-end="url(#mArr)"/>
+
+  <rect x="660" y="18" width="175" height="212" rx="10" fill="var(--svg-box)" stroke="#b45309" stroke-width="1.8"/>
+  <text x="747" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">4. ML LONGITUDINAL</text>
+  <text x="747" y="62" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">5&times;3 Repeated Stratified CV</text>
+  <text x="747" y="80" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">Zero Timing Leakage (0 FU time)</text>
+  <text x="747" y="102" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">Global Only vs +17-Segmen:</text>
+  <text x="747" y="120" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">WMSI Norm: RF 0,786</text>
+  <text x="747" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">Dilatasi &ge;10%: XGB 0,712</text>
+  <text x="747" y="160" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">TreeSHAP Fitur Regional</text>
+  <text x="747" y="178" text-anchor="middle" font-size="9.5" fill="var(--svg-sub)">Persamaan Bedside 8-Fitur</text>
+  <text x="747" y="196" text-anchor="middle" font-size="9.4" font-weight="700" fill="#b45309">OOF 0,784 &amp; 0,728</text>
+
+  <line x1="835" y1="124" x2="855" y2="124" stroke="#475569" stroke-width="1.8" marker-end="url(#mArr)"/>
+
+  <rect x="859" y="18" width="169" height="212" rx="10" fill="var(--svg-box)" stroke="#6d28d9" stroke-width="1.8"/>
+  <text x="943" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#6d28d9">5. SURVIVAL &amp; MIXEDLM</text>
+  <text x="943" y="64" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">Kaplan-Meier Log-Rank</text>
+  <text x="943" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6d28d9">p = 0,0162 (4 Arketipe)</text>
+  <text x="943" y="102" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">Multivariable Cox PH</text>
+  <text x="943" y="118" text-anchor="middle" font-size="9.4" fill="var(--svg-sub)">LVEF HR 1,051/1% (p=0,0002)</text>
+  <text x="943" y="142" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">Multi-Visit MixedLM</text>
+  <text x="943" y="158" text-anchor="middle" font-size="9.4" fill="var(--svg-sub)">737 Pemeriksaan Serial</text>
+  <text x="943" y="176" text-anchor="middle" font-size="9.4" font-weight="700" fill="#1e40af">PG2 LAD: +0,061/thn</text>
+  <text x="943" y="194" text-anchor="middle" font-size="9.3" fill="var(--svg-sub)">(p=0,002; Interaksi p=0,0035)</text>
+</svg></div>
+    <div class="callout">
+      <b>Zero Timing Leakage &amp; Zero Circularity:</b> Klasterisasi 17-segmen tidak memasukkan LVEF, LVIDd, MR, atau trombus sedikit pun. Pada pemodelan ML longitudinal, durasi tindak lanjut (<code>followup_years</code>) dikecualikan total dari prediktor <i>X</i>, dan seluruh dinamika waktu dimodelkan secara formal menggunakan <b>Kaplan&ndash;Meier, Cox PH, dan Multi-Visit MixedLM</b>.
+    </div>
+  </section>
+
+  <!-- 5. HASIL EMPIRIS & GALERI BULLSEYE -->
+  <section id="hasil" class="card stack-sm">
+    <h2>5. Profil 4 Arketipe Koroner &amp; Galeri Visualisasi Bullseye 17-Segmen (300 DPI)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Variabel Klinis / Ekokardiografi</th><th>CAD-PG1: Inferior&ndash;Posterior RCA (n=761)</th><th>CAD-PG2: Mild&ndash;Mod Anterior LAD (n=609)</th><th>CAD-PG3: Severe Apical&ndash;LAD (n=487)</th><th>CAD-PG4: Diffuse Multivessel (n=672)</th></tr></thead>
+        <tbody>
+          <tr><td><b>Global WMSI (17-Segmen)</b></td><td><b>1,35</b></td><td><b>1,35</b></td><td><b>2,00</b></td><td><b>2,47</b></td></tr>
+          <tr><td><i>[Eksternal]</i> LVEF Teichholz (%)</td><td><b>49%</b></td><td><b>48%</b></td><td><b>38%</b></td><td><b>28%</b></td></tr>
+          <tr><td><i>[Eksternal]</i> <b>Ischemic MR &ge;2 (%)</b></td><td><b style="color:var(--accent2)">29,0% (aOR 1,75 vs PG2)</b></td><td>21,2% (Ref)</td><td>38,8%</td><td><b style="color:var(--danger)">60,7%</b></td></tr>
+          <tr><td><i>[Eksternal]</i> <b>LV Thrombus (%)</b></td><td>0,7% (Ref)</td><td>1,5%</td><td><b style="color:var(--danger)">6,6% (aOR 8,88&times;)</b></td><td><b style="color:var(--danger)">7,0% (aOR 7,79&times;)</b></td></tr>
+          <tr><td><i>[Eksternal]</i> Clinical HF / TR &ge;2 (%)</td><td>16,4% / 9,1%</td><td>21,3% / 11,0%</td><td>29,4% / 20,3%</td><td>46,1% / 32,4%</td></tr>
+          <tr><td><i>[Paired n=2.299]</i> Salah Klasifikasi HF (Teich vs Bipl)</td><td><b>28,5%</b> (HFrEF Miss 35,8%)</td><td><b style="color:var(--danger)">33,0% (HFrEF Miss 42,3%)</b></td><td>23,0% (HFrEF Miss 17,6%)</td><td>2,8% (HFrEF Miss 2,3%)</td></tr>
+          <tr><td><i>[Serial n=310]</i> Normalisasi Total WMSI=1,00</td><td><b>30,3%</b></td><td><b>28,3%</b></td><td>9,4%</td><td>5,2%</td></tr>
+          <tr><td><i>[MixedLM 737 Exams]</i> Laju WMSI Tahunan</td><td>+0,013/thn (<i>p</i>=0,400)</td><td><b style="color:var(--danger)">+0,061/thn (<i>p</i>=0,002)</b></td><td>&minus;0,014/thn (<i>p</i>=0,573)</td><td>&minus;0,037/thn (<i>p</i>=0,137)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2" style="margin-top:10px">
+      <div class="fig-card"><img src="assets/figures/d4_fig01.png" alt="Fig 1 Bullseye Prevalence" onclick="openZoom(this.src)"/><div class="fig-cap"><b>Gambar 1.</b> Peta Bullseye 17-segmen AHA prevalensi RWMA (&ge;2) dan Akinesia Berat (&ge;3) pada 2.529 pasien CAD RWMA+, serta hubungan LVEF vs WMSI menurut jumlah teritori koroner (<i>n</i>=4.069). <i>(Klik untuk perbesar)</i></div></div>
+      <div class="fig-card"><img src="assets/figures/d4_fig02.png" alt="Fig 2 Four Coronary Bullseyes" onclick="openZoom(this.src)"/><div class="fig-cap"><b>Gambar 2.</b> Peta Bullseye 17-segmen keempat arketipe koroner hasil klasterisasi murni (<i>K</i>=4, ARI 0,925): PG1 Inferior&ndash;Posterior RCA, PG2 Mild&ndash;Mod LAD, PG3 Severe Apical&ndash;LAD, dan PG4 Diffuse Multivessel.</div></div>
+      <div class="fig-card"><img src="assets/figures/d4_fig03.png" alt="Fig 3 Stability & Complications" onclick="openZoom(this.src)"/><div class="fig-cap"><b>Gambar 3.</b> Stabilitas klaster <i>K</i>=2..6 dan distribusi komplikasi eksternal non-sirkular (MR iskemik, gagal jantung, TR, dan trombus LV) di seluruh arketipe koroner.</div></div>
+      <div class="fig-card"><img src="assets/figures/d4_fig04.png" alt="Fig 4 Thrombus MR Teichholz" onclick="openZoom(this.src)"/><div class="fig-cap"><b>Gambar 4.</b> Konsentrasi Trombus LV (PG3 aOR 8,88&times;, 17-Seg AUROC 0,770), paradoks MR iskemik RCA vs LAD (aOR 1,75), serta distorsi klasifikasi Teichholz vs Biplane (<i>n</i>=2.299).</div></div>
+      <div class="fig-card"><img src="assets/figures/d4_fig05.png" alt="Fig 5 Recovery & Dilation ML SHAP" onclick="openZoom(this.src)"/><div class="fig-cap"><b>Gambar 5.</b> Perbandingan ROC Global Echo vs +17-Segmen untuk Normalisasi WMSI (AUROC 0,786) dan Dilatasi LV &ge;10% (0,712), serta 10 penggerak TreeSHAP (gradien <i>apex-minus-base</i> peringkat #3!).</div></div>
+      <div class="fig-card"><img src="assets/figures/d4_fig06.png" alt="Fig 6 KM & MixedLM" onclick="openZoom(this.src)"/><div class="fig-cap"><b>Gambar 6.</b> Kurva Kaplan&ndash;Meier Normalisasi Total WMSI (Log-Rank <i>p</i>=0,0162), trajektori tahunan MixedLM (737 pemeriksaan; progresi signifikan PG2 LAD +0,061/thn), dan laju pemulihan per arketipe.</div></div>
+    </div>
+  </section>
+
+  <!-- 6. KALKULATOR BULLSEYE 17-SEGMEN INTERAKTIF -->
+  <section id="kalkulator" class="card stack-sm">
+    <h2>6. Kalkulator Interaktif Bullseye 17-Segmen AHA: Fenotipe Koroner &amp; Prediksi Pemulihan</h2>
+    <p class="muted"><b>Klik langsung segmen mana pun pada peta Bullseye 17-Segmen di bawah</b> untuk mengubah skor geraknya (<b>1 = Normokinetik</b> &rarr; <b>2 = Hipokinetik</b> &rarr; <b>3 = Akinetik/Diskinetik</b>), atau pilih salah satu preset arketipe koroner. Kalkulator menghitung secara eksak (paritas Python&ndash;JS &lt; 10<sup>&minus;12</sup>) klaster sentroid terdekat, peringatan komplikasi mekanik, dan probabilitas pemulihan WMSI / risiko dilatasi LV.</p>
+    <div class="pills">
+      <button class="btn btn-sm" onclick="loadD4Preset('norm')">Reset Normokinetik (1,00)</button>
+      <button class="btn btn-sm btn-teal" onclick="loadD4Preset('pg1')">Preset PG1: Inferior&ndash;Posterior RCA</button>
+      <button class="btn btn-sm btn-primary" onclick="loadD4Preset('pg2')">Preset PG2: Mild&ndash;Mod LAD</button>
+      <button class="btn btn-sm" style="border-color:#d97706;color:#b45309" onclick="loadD4Preset('pg3')">Preset PG3: Severe Apical&ndash;LAD</button>
+      <button class="btn btn-sm" style="border-color:#b91c1c;color:#b91c1c" onclick="loadD4Preset('pg4')">Preset PG4: Diffuse Multivessel</button>
+    </div>
+
+    <div class="grid-2" style="margin-top:10px;align-items:start">
+      <div class="med-box bullseye-wrap">
+        <h3 style="margin-bottom:2px">Peta Bullseye 17-Segmen AHA (Klik Segmen)</h3>
+        <svg id="ahaBullseye" class="bullseye-svg" viewBox="-135 -130 270 260" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="diagram-legend" style="justify-content:center;padding-top:2px">
+          <span><i class="leg-dot" style="background:#fef9c3;border:1px solid #cbd5e1"></i>1 = Normokinetik</span>
+          <span><i class="leg-dot" style="background:#fb923c"></i>2 = Hipokinetik</span>
+          <span><i class="leg-dot" style="background:#b91c1c"></i>3 = Akinetik/Diskinetik</span>
+        </div>
+        <div class="form-grid" style="width:100%;margin-top:6px">
+          <div class="field"><label>LVEF Teichholz (%)</label><input id="d4_lvef" type="number" step="1" value="38" oninput="calcD4()"/></div>
+          <div class="field"><label>LVIDd (mm)</label><input id="d4_lvidd" type="number" step="1" value="54" oninput="calcD4()"/></div>
+          <div class="field"><label>LA Diameter (mm)</label><input id="d4_la" type="number" step="1" value="36" oninput="calcD4()"/></div>
+          <div class="field"><label>Derajat MR (0&ndash;3)</label><select id="d4_mr" onchange="calcD4()"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select></div>
+        </div>
+      </div>
+
+      <div class="stack-sm">
+        <div class="med-box">
+          <h3>Fenotipe Topografi Koroner (Sentroid 17-Segmen Eksak)</h3>
+          <div id="d4_pg_name" style="font-size:20px;font-weight:900;color:var(--accent);margin:6px 0">--</div>
+          <div class="grid-4" style="margin-top:8px">
+            <div class="kpi"><div id="d4_wmsi" class="kpi-val" style="font-size:19px">1,00</div><div class="kpi-lbl">Global WMSI</div></div>
+            <div class="kpi"><div id="d4_lad" class="kpi-val" style="font-size:19px">1,00</div><div class="kpi-lbl">WMSI LAD (7)</div></div>
+            <div class="kpi"><div id="d4_lcx" class="kpi-val" style="font-size:19px">1,00</div><div class="kpi-lbl">WMSI LCx (5)</div></div>
+            <div class="kpi"><div id="d4_rca" class="kpi-val" style="font-size:19px">1,00</div><div class="kpi-lbl">WMSI RCA (5)</div></div>
+          </div>
+          <div id="d4_alert" class="callout callout-warn" style="margin-top:12px"></div>
+        </div>
+
+        <div class="med-box">
+          <h3>Prediksi Longitudinal Berbasis Mekanika 17-Segmen</h3>
+          <div class="bar-row"><span class="bar-lbl">Normalisasi WMSI=1,00</span><div class="bar-track"><div id="d4_bar_rec" class="bar-fill" style="background:#0d9488;width:0%"></div></div><span id="d4_val_rec" class="bar-val">0%</span></div>
+          <div class="bar-row"><span class="bar-lbl">Dilatasi LV (&ge;+10%)</span><div class="bar-track"><div id="d4_bar_dil" class="bar-fill" style="background:#dc2626;width:0%"></div></div><span id="d4_val_dil" class="bar-val">0%</span></div>
+          <p class="muted" style="font-size:12.4px;margin-top:8px">Model persamaan logistik 8-fitur terkalibrasi (5-Fold OOF AUROC <b>0,784</b> untuk Normalisasi WMSI &amp; <b>0,728</b> untuk Dilatasi LV Pasca-CAD; bebas <i>timing leakage</i>).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. PETA 3 ARTIKEL Q1 -->
+  <section id="publikasi" class="card stack-sm">
+    <h2>7. Peta Publikasi 3 Artikel Jurnal Internasional Q1 (Zero Salami Slicing)</h2>
+    <div class="grid-3">
+      <div class="paper-card">
+        <div class="paper-tag">Artikel 4A &bull; Topographic Phenomapping</div>
+        <h3>Pure 17-Segment Myocardial Mechanics Phenomapping in 4,069 CAD Patients Reveals Divergent RCA vs LAD Remodeling</h3>
+        <p class="muted" style="font-size:13px">Penemuan 4 arketipe koroner murni 17-segmen (ARI 0,925), validasi eksternal non-sirkular, bukti paradoks MR iskemik RCA vs LAD (aOR 1,75 pada EF/WMSI identik), &amp; audit bias konsulen. Target: <i>JACC: Cardiovasc Imaging</i> / <i>JASE</i>.</p>
+      </div>
+      <div class="paper-card">
+        <div class="paper-tag">Artikel 4B &bull; Mechanical Complications &amp; Geometric Bias</div>
+        <h3>Regional Wall-Motion Topography Outperforms Global LVEF for LV Thrombus Risk and Exposes Focal Teichholz Misclassification</h3>
+        <p class="muted" style="font-size:13px">Bukti topografi apikal-LAD mengalahkan LVEF untuk trombus LV (aOR 8,88; LVEF <i>p</i>=0,80; AUROC 0,770) serta audit 2.299 pasien berpasangan yang membuktikan 33% salah klasifikasi HF Teichholz pada CAD fokal. Target: <i>EHJ-CI</i> / <i>Circ Cardiovasc Imaging</i>.</p>
+      </div>
+      <div class="paper-card">
+        <div class="paper-tag">Artikel 4C &bull; Longitudinal Recovery &amp; MixedLM</div>
+        <h3>Predicting Complete Regional Contractility Normalization and Post-CAD Adverse Dilation Using 17-Segment Mechanics and Multi-Visit MixedLM</h3>
+        <p class="muted" style="font-size:13px">Nilai tambah fitur 17-segmen (gradien <i>apex-minus-base</i>) untuk prediksi normalisasi WMSI (AUROC 0,786) &amp; dilatasi LV (0,728), survival KM (<i>p</i>=0,0162), serta temuan progresi laten LAD (+0,061/thn). Target: <i>EHJ Acute Cardiovasc Care</i> / <i>Int J Cardiol</i>.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer>
+  <div class="container">Cardiovascular Research Dissertation &bull; Disertasi II (Mekanika Miokardial 17-Segmen CAD) &bull; RSUD dr. Zainoel Abidin</div>
+</footer>
+<script>
+const D4_PG  = {"segments": ["seg_ant_b", "seg_antsept_b", "seg_infsept_b", "seg_inf_b", "seg_post_b", "seg_antlat_b", "seg_ant_m", "seg_antsept_m", "seg_infsept_m", "seg_inf_m", "seg_post_m", "seg_antlat_m", "seg_ant_a", "seg_sept_a", "seg_inf_a", "seg_lat_a", "seg_apical"], "lad_segs": ["seg_ant_b", "seg_ant_m", "seg_ant_a", "seg_antsept_b", "seg_antsept_m", "seg_sept_a", "seg_apical"], "lcx_segs": ["seg_antlat_b", "seg_antlat_m", "seg_lat_a", "seg_post_b", "seg_post_m"], "rca_segs": ["seg_inf_b", "seg_inf_m", "seg_inf_a", "seg_infsept_b", "seg_infsept_m"], "labels": ["CAD-PG1", "CAD-PG2", "CAD-PG3", "CAD-PG4"], "titles": ["CAD-PG1: Inferior-Posterior RCA", "CAD-PG2: Mild-Mod Anterior LAD", "CAD-PG3: Severe Apical-LAD Akinesia", "CAD-PG4: Diffuse Multivessel"], "centroids": [[1.022339, 1.197109, 1.759527, 1.950066, 1.459921, 1.091984, 1.024967, 1.198423, 1.689882, 1.9159, 1.48226, 1.09067, 1.215506, 1.60841, 1.366623, 1.091984, 1.287779], [1.62069, 1.781609, 1.423645, 1.057471, 1.050903, 1.231527, 1.63711, 1.804598, 1.438424, 1.050903, 1.062397, 1.234811, 1.679803, 1.302135, 1.129721, 1.479475, 1.426929], [1.940452, 2.174538, 1.928131, 1.492813, 1.244353, 1.386037, 2.123203, 2.332649, 2.104723, 1.657084, 1.38193, 1.605749, 2.593429, 2.36345, 1.907598, 2.377823, 2.505133], [2.325893, 2.611607, 2.607143, 2.392857, 2.129464, 2.080357, 2.424107, 2.677083, 2.662202, 2.470238, 2.212798, 2.166667, 2.736607, 2.723214, 2.40625, 2.525298, 2.642857]], "jaccard_100boot": {"CAD-PG1": 0.8825, "CAD-PG2": 0.79, "CAD-PG3": 0.6669, "CAD-PG4": 0.8293}, "cramers_v_operator": 0.1465};
+const D4_REC = {"wmsi_normalization": {"features": ["wmsi", "wmsi_lad", "wmsi_rca", "rwma_akinetic_count", "lvef_teich_pct", "lvidd_mm", "la_dim_mm", "mr_grade"], "medians": [1.706, 2.0, 1.8, 2.0, 40.0, 54.0, 33.0, 1.0], "mean": [1.8476193548387094, 1.9658935483870972, 1.9083870967741932, 3.3548387096774195, 40.33548387096774, 54.28387096774193, 34.08709677419355, 1.0580645161290323], "scale": [0.5101815207762029, 0.6377933366545604, 0.5519414226410763, 3.985039661410873, 12.627045944400374, 9.78099199316958, 7.718149616764616, 1.0487393949014763], "coef": [-0.40543391182402627, -0.2740603775100061, -0.17623277883232277, 0.31436967022019946, 0.640705017142223, -0.2913291367021841, -0.14136693513165846, 0.05054632953776021], "intercept": -2.032795815707022, "oof_auroc": 0.7839, "oof_brier": 0.1178}, "adverse_dilation": {"features": ["wmsi", "wmsi_lad", "wmsi_rca", "rwma_akinetic_count", "lvef_teich_pct", "lvidd_mm", "la_dim_mm", "mr_grade"], "medians": [1.471, 1.571, 1.6, 0.0, 46.0, 51.0, 33.0, 0.0], "mean": [1.6226587677725117, 1.7095426540284357, 1.667298578199052, 2.4644549763033177, 46.812796208530806, 52.154028436018955, 33.69668246445497, 0.8767772511848341], "scale": [0.5755679265412003, 0.6933336680090272, 0.6202138455150727, 3.7229169959687987, 15.981491879750928, 9.709645879649583, 7.582277814829558, 1.0458589261993834], "coef": [0.2650096308276004, -0.0682838488792793, 0.15889614152913434, 0.11653111757164597, -0.19239445645670952, -1.2931271515722533, 0.1477310550447245, 0.21399774868182134], "intercept": -1.0190224306474496, "oof_auroc": 0.7275, "oof_brier": 0.1835}};
+
+// Interactive 17-Segment State (initialized to Preset PG3: Severe Apical-LAD Akinesia)
+const segScores = {};
+D4_PG.segments.forEach(s => segScores[s] = 1);
+
+const RING_SPECS = [
+  [70, 102, [['seg_ant_b','BA',60,120],['seg_antsept_b','BAS',120,180],['seg_infsept_b','BIS',180,240],['seg_inf_b','BI',240,300],['seg_post_b','BP',300,360],['seg_antlat_b','BAL',0,60]]],
+  [40, 70,  [['seg_ant_m','MA',60,120],['seg_antsept_m','MAS',120,180],['seg_infsept_m','MIS',180,240],['seg_inf_m','MI',240,300],['seg_post_m','MP',300,360],['seg_antlat_m','MAL',0,60]]],
+  [18, 40,  [['seg_ant_a','AA',45,135],['seg_sept_a','AS',135,225],['seg_inf_a','AI',225,315],['seg_lat_a','AL',315,405]]]
+];
+
+function polarXY(r, deg){
+  const rad = deg * Math.PI / 180;
+  return [r * Math.cos(rad), -r * Math.sin(rad)];
+}
+
+function arcPath(r0, r1, t0, t1){
+  const [x1,y1] = polarXY(r1, t0);
+  const [x2,y2] = polarXY(r1, t1);
+  const [x3,y3] = polarXY(r0, t1);
+  const [x4,y4] = polarXY(r0, t0);
+  const large = (t1 - t0) > 180 ? 1 : 0;
+  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r1} ${r1} 0 ${large} 0 ${x2.toFixed(2)} ${y2.toFixed(2)} L ${x3.toFixed(2)} ${y3.toFixed(2)} A ${r0} ${r0} 0 ${large} 1 ${x4.toFixed(2)} ${y4.toFixed(2)} Z`;
+}
+
+function scoreColor(v){
+  if(v === 1) return ['#fef9c3', '#334155'];
+  if(v === 2) return ['#fb923c', '#0f172a'];
+  return ['#b91c1c', '#ffffff'];
+}
+
+function renderBullseye(){
+  const svg = document.getElementById('ahaBullseye');
+  let html = '';
+  RING_SPECS.forEach(([r0, r1, segs]) => {
+    segs.forEach(([col, short, t0, t1]) => {
+      const v = segScores[col];
+      const [fill, txtc] = scoreColor(v);
+      const [tx, ty] = polarXY(0.5*(r0+r1), 0.5*(t0+t1));
+      html += `<path class="seg-path" d="${arcPath(r0,r1,t0,t1)}" fill="${fill}" stroke="#ffffff" stroke-width="1.6" onclick="cycleSeg('${col}')"><title>${col}: skor ${v} (klik untuk ubah)</title></path>`;
+      html += `<text class="seg-txt" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="${txtc}">${v}</text>`;
+    });
+  });
+  const vap = segScores['seg_apical'];
+  const [fap, tap] = scoreColor(vap);
+  html += `<circle class="seg-path" cx="0" cy="0" r="18" fill="${fap}" stroke="#ffffff" stroke-width="1.6" onclick="cycleSeg('seg_apical')"><title>seg_apical: skor ${vap}</title></circle>`;
+  html += `<text class="seg-txt" x="0" y="0" fill="${tap}">${vap}</text>`;
+  html += `<text x="0" y="-112" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-sub)">ANT (LAD)</text>`;
+  html += `<text x="0" y="119" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-sub)">INF (RCA)</text>`;
+  html += `<text x="-112" y="4" text-anchor="end" font-size="9.5" font-weight="800" fill="var(--svg-sub)">SEPT</text>`;
+  html += `<text x="112" y="4" text-anchor="start" font-size="9.5" font-weight="800" fill="var(--svg-sub)">LAT (LCx)</text>`;
+  svg.innerHTML = html;
+}
+
+function cycleSeg(col){
+  segScores[col] = segScores[col] >= 3 ? 1 : segScores[col] + 1;
+  renderBullseye();
+  calcD4();
+}
+
+function predictD4Centroid(vec17){
+  let bestIdx = 0, bestDist = Infinity;
+  for(let k=0;k<D4_PG.centroids.length;k++){
+    let d2 = 0;
+    for(let j=0;j<17;j++){
+      const diff = vec17[j] - D4_PG.centroids[k][j];
+      d2 += diff * diff;
+    }
+    if(d2 < bestDist){ bestDist = d2; bestIdx = k; }
+  }
+  return { idx: bestIdx, label: D4_PG.labels[bestIdx], title: D4_PG.titles[bestIdx], dist: Math.sqrt(bestDist) };
+}
+
+function predictD4Eq(valsObj, key){
+  const m = D4_REC[key];
+  let z = m.intercept;
+  for(let i=0;i<m.features.length;i++){
+    const f = m.features[i];
+    const v = Number.isFinite(valsObj[f]) ? valsObj[f] : m.medians[i];
+    z += m.coef[i] * ((v - m.mean[i]) / m.scale[i]);
+  }
+  return 1.0 / (1.0 + Math.exp(-z));
+}
+
+function calcD4(){
+  const vec17 = D4_PG.segments.map(s => segScores[s]);
+  const mean = arr => arr.reduce((a,b)=>a+b,0) / arr.length;
+  const wmsi = mean(vec17);
+  const wLad = mean(D4_PG.lad_segs.map(s => segScores[s]));
+  const wLcx = mean(D4_PG.lcx_segs.map(s => segScores[s]));
+  const wRca = mean(D4_PG.rca_segs.map(s => segScores[s]));
+  const akinCnt = vec17.filter(v => v >= 3).length;
+
+  document.getElementById('d4_wmsi').textContent = wmsi.toFixed(2);
+  document.getElementById('d4_lad').textContent  = wLad.toFixed(2);
+  document.getElementById('d4_lcx').textContent  = wLcx.toFixed(2);
+  document.getElementById('d4_rca').textContent  = wRca.toFixed(2);
+
+  const alertEl = document.getElementById('d4_alert');
+  if(wmsi <= 1.0001){
+    document.getElementById('d4_pg_name').textContent = 'Normokinetik CAD (WMSI = 1,00)';
+    alertEl.className = 'callout callout-teal';
+    alertEl.innerHTML = '<b>Status Mekanika Regional:</b> Seluruh 17 segmen normokinetik. Tidak ada disfungsi dinding regional.';
+  } else {
+    const res = predictD4Centroid(vec17);
+    document.getElementById('d4_pg_name').textContent = res.title;
+    if(res.label === 'CAD-PG3'){
+      alertEl.className = 'callout callout-red';
+      alertEl.innerHTML = '<b>Peringatan Klinis PG3 (Severe Apical&ndash;LAD Akinesia):</b> Risiko <b>Trombus LV sangat tinggi (aOR 8,88&times;)</b> independen dari LVEF! Wajib evaluasi apikal fokus/kontras dan gunakan <b>LVEF Biplane Simpson</b> (hindari Teichholz).';
+    } else if(res.label === 'CAD-PG1'){
+      alertEl.className = 'callout callout-teal';
+      alertEl.innerHTML = '<b>Peringatan Klinis PG1 (Inferior&ndash;Posterior RCA):</b> Risiko <b>MR Iskemik meningkat +75% (aOR 1,75)</b> akibat <i>posterior papillary muscle tethering</i> serta risiko salah klasifikasi HF Teichholz 28,5%. Potensi pemulihan total WMSI tinggi (30,3%).';
+    } else if(res.label === 'CAD-PG2'){
+      alertEl.className = 'callout callout-warn';
+      alertEl.innerHTML = '<b>Peringatan Klinis PG2 (Mild&ndash;Mod Anterior LAD):</b> Waspadai <b>bias Teichholz tertinggi (33% salah klasifikasi HF)</b> dan sinyal <b>progresi WMSI laten +0,061/thn (p=0,002)</b> pada MixedLM &mdash; evaluasi revaskularisasi &amp; terapi anti-iskemik optimal.';
+    } else {
+      alertEl.className = 'callout callout-red';
+      alertEl.innerHTML = '<b>Peringatan Klinis PG4 (Diffuse Multivessel):</b> Beban disfungsi biventrikular berat (MR &ge;2 60,7%, HF 46,1%, Trombus 7,0%). Peluang normalisasi total WMSI rendah (5,2%), fokus GDMT 4 pilar agresif &amp; evaluasi viabilitas/ICD.';
+    }
+  }
+
+  const g = id => parseFloat(document.getElementById(id).value);
+  const vals = {
+    wmsi: wmsi, wmsi_lad: wLad, wmsi_rca: wRca, rwma_akinetic_count: akinCnt,
+    lvef_teich_pct: g('d4_lvef'), lvidd_mm: g('d4_lvidd'), la_dim_mm: g('d4_la'), mr_grade: g('d4_mr')
+  };
+  const pRec = wmsi <= 1.0001 ? 1.0 : predictD4Eq(vals, 'wmsi_normalization');
+  const pDil = predictD4Eq(vals, 'adverse_dilation');
+  document.getElementById('d4_bar_rec').style.width = (pRec*100).toFixed(1) + '%';
+  document.getElementById('d4_val_rec').textContent = (pRec*100).toFixed(1) + '%';
+  document.getElementById('d4_bar_dil').style.width = (pDil*100).toFixed(1) + '%';
+  document.getElementById('d4_val_dil').textContent = (pDil*100).toFixed(1) + '%';
+}
+
+function loadD4Preset(p){
+  D4_PG.segments.forEach(s => segScores[s] = 1);
+  if(p === 'pg1'){
+    ['seg_inf_b','seg_inf_m','seg_infsept_b','seg_infsept_m','seg_post_b','seg_post_m'].forEach(s => segScores[s] = 2);
+    document.getElementById('d4_lvef').value = 49; document.getElementById('d4_lvidd').value = 51; document.getElementById('d4_la').value = 34; document.getElementById('d4_mr').value = 2;
+  } else if(p === 'pg2'){
+    ['seg_ant_b','seg_ant_m','seg_antsept_b','seg_antsept_m','seg_ant_a'].forEach(s => segScores[s] = 2);
+    document.getElementById('d4_lvef').value = 48; document.getElementById('d4_lvidd').value = 50; document.getElementById('d4_la').value = 33; document.getElementById('d4_mr').value = 1;
+  } else if(p === 'pg3'){
+    ['seg_ant_b','seg_ant_m','seg_antsept_b','seg_antsept_m','seg_infsept_b','seg_infsept_m'].forEach(s => segScores[s] = 2);
+    ['seg_ant_a','seg_sept_a','seg_lat_a','seg_apical'].forEach(s => segScores[s] = 3);
+    document.getElementById('d4_lvef').value = 38; document.getElementById('d4_lvidd').value = 54; document.getElementById('d4_la').value = 36; document.getElementById('d4_mr').value = 1;
+  } else if(p === 'pg4'){
+    D4_PG.segments.forEach(s => segScores[s] = 2);
+    ['seg_antsept_b','seg_antsept_m','seg_infsept_b','seg_infsept_m','seg_ant_a','seg_sept_a','seg_apical'].forEach(s => segScores[s] = 3);
+    document.getElementById('d4_lvef').value = 28; document.getElementById('d4_lvidd').value = 61; document.getElementById('d4_la').value = 40; document.getElementById('d4_mr').value = 2;
+  } else {
+    document.getElementById('d4_lvef').value = 62; document.getElementById('d4_lvidd').value = 47; document.getElementById('d4_la').value = 31; document.getElementById('d4_mr').value = 0;
+  }
+  renderBullseye();
+  calcD4();
+}
+loadD4Preset('pg3');
+</script>
+<script>
+(function(){
+  const saved = localStorage.getItem('crd_theme');
+  if(saved) document.documentElement.setAttribute('data-theme', saved);
+})();
+function toggleTheme(){
+  const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', cur);
+  localStorage.setItem('crd_theme', cur);
+}
+function openZoom(src){
+  const m = document.getElementById('imgModal');
+  const i = document.getElementById('imgModalSrc');
+  if(m && i){ i.src = src; m.classList.add('open'); }
+}
+function closeZoom(){
+  const m = document.getElementById('imgModal');
+  if(m) m.classList.remove('open');
+}
+</script>
+<div id="imgModal" class="modal-bg" onclick="closeZoom()"><img id="imgModalSrc" alt="Enlarged figure"/></div>
+</body>
+</html>
